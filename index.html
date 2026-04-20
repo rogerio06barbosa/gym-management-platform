@@ -1,28 +1,234 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-<html lang="en-US">
+<html lang="en">
 <head>
-<title>Home</title>
-    <meta charset="UTF-8">
-    <link href="style.css" rel="stylesheet">
-    <link href="layout.css" rel="stylesheet">
-    <link href="responsive.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Gym — Train smarter. Move better.</title>
+  
 </head>
 <body>
-<header class="gym_global-nav">
-    <nav class="header-nav-bar">
-        <div class="header_nav-logo"
-        <img src="">
 
-
-
+  <header>
+    <nav class="site-nav" aria-label="Main navigation">
+      <div class="container">
+        <a href="index.html" class="nav-logo" aria-label="Apex Gym home">APEX GYM</a>
+        <ul class="nav-links" role="list">
+          <li><a href="schedule.html">Classes</a></li>
+          <li><a href="trainers.html">Trainers</a></li>
+          <li><a href="#equipment">Equipment</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="#" class="btn btn-ghost">Log in</a>
+          <a href="#" class="btn btn-primary">Join now</a>
+        </div>
+      </div>
     </nav>
+  </header>
 
-    <h1><a href="index.html"></a></h1>
-    <h2><a href="index.html">Where fake news are born!</a></h2>
-    <div id="signup">
-    <a href="register.html">Register</a>
-    <a href="login.html">Login</a>
+  <main>
+
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <p class="hero__tag">GYM MANAGEMENT PLATFORM</p>
+        <h1 class="hero__title" id="hero-heading">
+          Train <strong>smarter.</strong><br>Move <strong>better.</strong>
+        </h1>
+        <p class="hero__subtitle">
+          Browse fitness classes, check equipment availability, and book personal trainers — all in one place.
+        </p>
+        <div class="hero__actions">
+          <a href="#" class="btn btn-primary btn-lg">Get started</a>
+          <a href="schedule.html" class="btn btn-ghost btn-lg">Browse classes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar" aria-label="Gym statistics">
+      <div class="container">
+        <article class="stat-card">
+          <p class="stat-card__number">24</p>
+          <p class="stat-card__label">Classes this week</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__number">8</p>
+          <p class="stat-card__label">Active trainers</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-card__number">36</p>
+          <p class="stat-card__label">Equipment available</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-classes" aria-labelledby="classes-heading">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <p class="section-eyebrow">THIS WEEK</p>
+            <h2 id="classes-heading">Upcoming classes</h2>
+          </div>
+          <a href="schedule.html" class="btn btn-ghost btn-sm">View full schedule</a>
+        </header>
+        <ul class="classes-grid" role="list">
+          <li>
+            <article class="class-card">
+              <span class="badge badge-yoga">YOGA</span>
+              <h3 class="class-card__name">Morning Flow</h3>
+              <p class="class-card__meta">
+                <time datetime="2026-04-20T07:00">Mon 07:00</time>
+                <span>Studio A</span>
+              </p>
+              <footer class="class-card__footer">
+                <span class="class-card__capacity">12 / 15 spots</span>
+                <a href="schedule.html" class="btn btn-ghost btn-sm">Enroll</a>
+              </footer>
+            </article>
+          </li>
+          <li>
+            <article class="class-card">
+              <span class="badge badge-hiit">HIIT</span>
+              <h3 class="class-card__name">Power Circuit</h3>
+              <p class="class-card__meta">
+                <time datetime="2026-04-20T09:00">Mon 09:00</time>
+                <span>Main Floor</span>
+              </p>
+              <footer class="class-card__footer">
+                <span class="class-card__capacity">8 / 20 spots</span>
+                <a href="schedule.html" class="btn btn-ghost btn-sm">Enroll</a>
+              </footer>
+            </article>
+          </li>
+          <li>
+            <article class="class-card">
+              <span class="badge badge-spin">SPINNING</span>
+              <h3 class="class-card__name">Endurance Ride</h3>
+              <p class="class-card__meta">
+                <time datetime="2026-04-21T06:30">Tue 06:30</time>
+                <span>Spin Room</span>
+              </p>
+              <footer class="class-card__footer">
+                <span class="class-card__capacity">15 / 15 spots</span>
+                <a href="schedule.html" class="btn btn-ghost btn-sm" aria-disabled="true">Full</a>
+              </footer>
+            </article>
+          </li>
+          <li>
+            <article class="class-card">
+              <span class="badge badge-pilates">PILATES</span>
+              <h3 class="class-card__name">Core &amp; Balance</h3>
+              <p class="class-card__meta">
+                <time datetime="2026-04-21T10:00">Tue 10:00</time>
+                <span>Studio B</span>
+              </p>
+              <footer class="class-card__footer">
+                <span class="class-card__capacity">5 / 12 spots</span>
+                <a href="schedule.html" class="btn btn-ghost btn-sm">Enroll</a>
+              </footer>
+            </article>
+          </li>
+          <li>
+            <article class="class-card">
+              <span class="badge badge-hiit">HIIT</span>
+              <h3 class="class-card__name">Burn &amp; Build</h3>
+              <p class="class-card__meta">
+                <time datetime="2026-04-22T08:00">Wed 08:00</time>
+                <span>Main Floor</span>
+              </p>
+              <footer class="class-card__footer">
+                <span class="class-card__capacity">10 / 20 spots</span>
+                <a href="schedule.html" class="btn btn-ghost btn-sm">Enroll</a>
+              </footer>
+            </article>
+          </li>
+          <li>
+            <article class="class-card">
+              <span class="badge badge-yoga">YOGA</span>
+              <h3 class="class-card__name">Evening Restore</h3>
+              <p class="class-card__meta">
+                <time datetime="2026-04-22T19:00">Wed 19:00</time>
+                <span>Studio A</span>
+              </p>
+              <footer class="class-card__footer">
+                <span class="class-card__capacity">6 / 15 spots</span>
+                <a href="schedule.html" class="btn btn-ghost btn-sm">Enroll</a>
+              </footer>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-trainers" aria-labelledby="trainers-heading">
+      <div class="container">
+        <header class="section-header">
+          <div>
+            <p class="section-eyebrow">OUR TEAM</p>
+            <h2 id="trainers-heading">Meet the trainers</h2>
+          </div>
+        </header>
+        <ul class="trainers-list" role="list">
+          <li>
+            <article class="trainer-card">
+              <div class="avatar avatar-lg" aria-hidden="true">GA</div>
+              <div>
+                <p class="trainer-card__name">Gonçalo Azevedo</p>
+                <p class="trainer-card__spec">HIIT · Strength</p>
+                <p class="trainer-card__rating">★★★★★ 4.9</p>
+              </div>
+              <a href="trainer-preview.html" class="btn btn-ghost btn-sm">View profile</a>
+            </article>
+          </li>
+          <li>
+            <article class="trainer-card">
+              <div class="avatar avatar-lg" style="background:var(--clr-hiit-bg);color:var(--clr-hiit-text);" aria-hidden="true">JM</div>
+              <div>
+                <p class="trainer-card__name">João Mucha</p>
+                <p class="trainer-card__spec">Box · Core</p>
+                <p class="trainer-card__rating">★★★★★ 4.8</p>
+              </div>
+              <a href="trainer-preview.html" class="btn btn-ghost btn-sm">View profile</a>
+            </article>
+          </li>
+          <li>
+            <article class="trainer-card">
+              <div class="avatar avatar-lg" style="background:var(--clr-spin-bg);color:var(--clr-spin-text);" aria-hidden="true">RB</div>
+              <div>
+                <p class="trainer-card__name">Rogério Barbosa</p>
+                <p class="trainer-card__spec">Spinning · Cycling</p>
+                <p class="trainer-card__rating">★★★★☆ 4.6</p>
+              </div>
+              <a href="trainer-preview.html" class="btn btn-ghost btn-sm">View profile</a>
+            </article>
+          </li>
+          <li>
+            <article class="trainer-card">
+              <div class="avatar avatar-lg" style="background:var(--clr-pilates-bg);color:var(--clr-pilates-text);" aria-hidden="true">JCL</div>
+              <div>
+                <p class="trainer-card__name">JCL</p>
+                <p class="trainer-card__spec">Pilates · Yoga</p>
+                <p class="trainer-card__rating">★★★★★ 4.7</p>
+              </div>
+              <a href="trainer-preview.html" class="btn btn-ghost btn-sm">View profile</a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span class="footer-brand">APEX GYM</span>
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links" role="list">
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-</header>
+  </footer>
+
 </body>
+</html>
