@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+}
+
+.nav-logo img {
+    width: 150px;
+    height: auto;
+    padding-top: 1em;
+}
+
+.site-nav {
+    background: linear-gradient(to right, black, gray); 
+    position: relative;
+    height: 10em;
+}    
+
+.nav-links {
+    display: flex;
+    gap: 80px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    font-family: 'Figtree';
+    font-size: 2cap;
+    font-style: normal;
+    font-weight: 20em;
+    color: whitesmoke;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+.nav-actions a {
+    text-decoration: none;
+    font-family: 'Figtree';
+    font-size: 2cap;
+    font-style: normal;
+    font-weight: 100em;
+    color: whitesmoke;
+}
+
+.site-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;          
+    max-width: 1200px;              
+    margin: 0 auto;           
+}
+
