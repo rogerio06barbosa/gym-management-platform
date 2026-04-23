@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease; 
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-ghost {
+    background: transparent;
+    border: 2px solid #333;
+    color: #333;
+}
+
+.btn-ghost:hover {
+    background: black;
+    color: #fff;
+    transform: translateY(-2px); 
+}
+
+.btn-primary {
+    background: #a38754; 
+    color: white;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: black;
+    transform: translateY(-2px); 
+}
+
+.btn-enroll {
+    padding: 12px 40px;
+    font-size: 1rem;
+    margin-right: 2em;
+    margin-bottom: 1em;
+}
+
+.btn-lg {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+}
+
+.filter-btn, .filter-btn-active {
+    padding: 20px 60px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.3s ease;
+    margin-left: 1em;
+    font-size: 100%;
+}
+
+.filter-btn {
+    background: #444; 
+    color: white;
+    border: none;
+}
+
+.filter-btn:hover {
+    background: #222;
+    transform: translateY(-2px); 
+}
+
+.filter-btn-active {
+    background: #a38754; 
+    color: white;
+    border: none;
+}
+
+.filter-btn-active:hover {
+    background: #999;
+    transform: translateY(-2px); 
+}
