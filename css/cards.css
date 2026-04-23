@@ -1,4 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+.cartao-estatistica {
+  background: var(--fundo-cartao);
+  border: 0.5px solid var(--borda);
+  border-radius: var(--canto-pequeno);
+  padding: 1rem;
+}
+
+.cartao-estatistica h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.cartao-estatistica p {
+  font-size: 0.75rem;
+  color: var(--texto-secundario);
+}
 
 .class-card {
     background: #f4f4f4;
@@ -53,4 +73,109 @@
     color: #a38754;
     letter-spacing: 1px;
     margin-top: 5px;
+}
+
+.class-card {
+  background: var(--fundo-cartao);
+  border: 0.5px solid var(--borda);
+  border-radius: var(--canto-medio);
+  padding: 1rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  transition: border-color 0.15s ease;
+}
+
+.class-card h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.class-card p {
+  font-size: 0.75rem;
+  color: var(--texto-secundario);
+}
+
+.class-card .small-button {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 0.5px solid var(--borda);
+  align-self: flex-start;
+}
+
+.yoga-card {
+  border-left: 3px solid var(--yoga-texto);
+  background: linear-gradient(135deg, #1a1828 0%, var(--fundo-cartao) 60%);
+}
+
+.yoga-card:hover {
+  border-color: var(--yoga-texto);
+}
+
+.hiit-card {
+  border-left: 3px solid var(--hiit-texto);
+  background: linear-gradient(135deg, #0a1f12 0%, var(--fundo-cartao) 60%);
+}
+
+.hitt-card:hover {
+  border-color: var(--hiit-texto);
+}
+
+.spinning-card {
+  border-left: 3px solid var(--spinning-texto);
+  background: linear-gradient(135deg, #221806 0%, var(--fundo-cartao) 60%);
+}
+
+.spinning-card:hover {
+  border-color: var(--spinning-texto);
+}
+
+.pilates-card {
+  border-left: 3px solid var(--pilates-texto);
+  background: linear-gradient(135deg, #220f1a 0%, var(--fundo-cartao) 60%);
+}
+
+.pilates-card:hover {
+  border-color: var(--pilates-texto);
+}
+
+.trainer-card {
+  background: var(--fundo-cartao);
+  border: 0.5px solid var(--borda);
+  border-radius: var(--canto-medio);
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  transition: border-color 0.15s ease;
+}
+
+.trainer-card:hover {
+  border-color: var(--borda-forte);
+}
+
+.trainer-card h3 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.trainer-card p:first-of-type {
+  font-size: 0.75rem;
+  color: var(--texto-secundario);
+}
+
+.trainer-card a {
+  font-size: 0.75rem;
+  padding: 0.3125rem 0.75rem;
+  border: 0.5px solid var(--borda-forte);
+  border-radius: var(--canto-pequeno);
+  color: var(--texto-secundario);
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.trainer-card a:hover {
+  color: var(--texto-principal);
+  border-color: var(--texto-secundario);
 }

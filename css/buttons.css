@@ -1,5 +1,104 @@
 @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
 
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.botoes-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.botao,
+.botao-principal,
+.botao-grande,
+.botao-grande-principal,
+.botao-pequeno {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: var(--canto-pequeno);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.botao {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  background: transparent;
+  color: var(--texto-secundario);
+  border: 0.5px solid var(--borda-forte);
+}
+
+.botao:hover {
+  color: var(--texto-principal);
+  border-color: var(--texto-secundario);
+}
+
+.botao-principal {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  background: var(--texto-principal);
+  color: var(--fundo-principal);
+  border: 0.5px solid var(--texto-principal);
+}
+
+.botao-principal:hover {
+  background: var(--texto-hover);
+  border-color: var(--texto-hover);
+}
+
+.botao-grande {
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
+  background: transparent;
+  color: var(--texto-secundario);
+  border: 0.5px solid var(--borda-forte);
+}
+
+.botao-grande:hover {
+  color: var(--texto-principal);
+  border-color: var(--texto-secundario);
+}
+
+.botao-grande-principal {
+  padding: 0.75rem 1.75rem;
+  font-size: 0.9375rem;
+  background: var(--texto-principal);
+  color: var(--fundo-principal);
+  border: 0.5px solid var(--texto-principal);
+}
+
+.botao-grande-principal:hover {
+  background: var(--texto-hover);
+}
+
+.botao-pequeno {
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.75rem;
+  background: transparent;
+  color: var(--texto-secundario);
+  border: 0.5px solid var(--borda-forte);
+}
+
+.botao-pequeno:hover {
+  color: var(--texto-principal);
+  border-color: var(--texto-secundario);
+}
+
+.botoes-destaque {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
 
 .btn {
     display: inline-block;
