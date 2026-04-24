@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+.stats-bar {
+    background-color: #111;
+    padding: 40px 0;
+    border-bottom: 1px solid #222;
+    margin-top: 18em;
+    margin-bottom: 0em;
+}
+
+.stats-bar .container {
+    display: flex;
+    justify-content: space-around; 
+    text-align: center;
+}
+
+.stats {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.stats .container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}

@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+.hero {
+    background-size: cover;
+    background-position: center;
+    padding: 0; 
+    min-height: 80vh;      
+    display: flex;
+    align-items: center;
+    margin-bottom: -200px;
+    margin-top: -150px;
+}
+
+.hero .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero__tag {
+    color: #a38754;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 0rem;
+}    
+
+.hero__title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem); 
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    font-family: 'Figtree', sans-serif;
+    color: white;
+}
+
+.hero__title strong {
+    color: #a38754;
+}
+
+.hero__subtitle {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+}
+
+.hero__actions {
+    display: flex;
+    gap: 20px;
+}

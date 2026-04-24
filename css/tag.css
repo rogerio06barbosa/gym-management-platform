@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+.tag {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: var(--circle-corner);
+}
+
+.tag-yoga {
+  background: var(--yoga-bg);
+  color: var(--yoga-text);
+}
+
+.tag-hiit {
+  background: var(--hiit-bg);
+  color: var(--hiit-text);
+}
+
+.tag-spinning {
+  background: var(--spinning-bg);
+  color: var(--spinning-text);
+}
+
+.tag-pilates {
+  background: var(--pilates-bg);
+  color: var(--pilates-text);
+}
