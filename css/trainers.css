@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+.trainers-section {
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.trainers-section .container > h2 {
+  font-size: 1.125rem;
+  margin-bottom: 1.5rem;
+}
+
+.trainers-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
