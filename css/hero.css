@@ -47,3 +47,34 @@
     display: flex;
     gap: 20px;
 }
+
+/* 
+.main-hero {
+  padding-top: 5rem;
+  padding-bottom: 4rem;
+  border-bottom: 0.5px solid var(--border);
+  text-align: center;
+}
+
+.main-hero h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.main-hero h1 strong {
+  font-weight: 500;
+}
+
+.main-hero > .container > p {
+  font-size: 1rem;
+  color: var(--secondary-text);
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 2.25rem;
+  line-height: 1.6;
+}
+*/

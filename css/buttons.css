@@ -13,7 +13,7 @@ button {
   gap: 0.625rem;
 }
 /*
-.botao,
+.button,
 */
 .main-button,
 .big-button,
@@ -29,7 +29,7 @@ button {
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 /*
-.botao {
+.button {
   padding: 0.5rem 1rem;
   font-size: 0.8125rem;
   background: transparent;
@@ -37,7 +37,7 @@ button {
   border: 0.5px solid var(--strong-border);
 }
 
-.botao:hover {
+.button:hover {
   color: var(--main-text);
   border-color: var(--secondary-text);
 }
@@ -93,7 +93,7 @@ button {
   border-color: var(--secondary-text);
 }
 /*
-.botoes-destaque {
+.hero-button {
   display: flex;
   align-items: center;
   justify-content: center;
