@@ -1,11 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
-
 /* 
 .stats-card {
-  background: var(--fundo-cartao);
-  border: 0.5px solid var(--borda);
-  border-radius: var(--canto-pequeno);
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--small-corner);
   padding: 1rem;
 }
 
@@ -18,9 +17,9 @@
 
 .stats-card p {
   font-size: 0.75rem;
-  color: var(--texto-secundario);
+  color: var(--secondary-text);
 }
-*/
+
 .class-card {
     background: #f4f4f4;
     border-radius: 8px;
@@ -30,14 +29,14 @@
     font-size: 1.8cap;
     text-align: center;
 }
-
+*/
 .class-card img {
     width: 100%;         
     height: 200px;       
     object-fit: cover;   
     display: block;
 }
-
+/*
 .class-card__footer {
     display: flex;
     justify-content: space-between; 
@@ -54,7 +53,7 @@
     color: #666;
     font-weight: 800;
 }
-
+*/
 .stat-card {
     flex: 1; 
 }
@@ -110,7 +109,7 @@
 }
 
 .yoga-card:hover {
-  border-color: var(--yoga-texto);
+  border-color: var(--yoga-text);
 }
 
 .hiit-card {
@@ -118,7 +117,7 @@
   background: linear-gradient(135deg, #0a1f12 0%, var(--card-bg) 60%);
 }
 
-.hitt-card:hover {
+.hiit-card:hover {
   border-color: var(--hiit-text);
 }
 

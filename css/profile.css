@@ -13,17 +13,17 @@
   font-size: 1.25rem;
 }
 
-.profile-picture .color-a {
+.profile-picture.color-a {
   background: #1e1b30;
   color: #9e96e0;
 }
 
-.profile-picture .color-b {
+.profile-picture.color-b {
   background: #0d2318;
   color: #3db882;
 }
 
-.profile-picture .color-c {
+.profile-picture.color-c {
   background: #271c08;
   color: #c98a1a;
 }

@@ -20,7 +20,7 @@
   color: var(--hiit-text);
 }
 
-.tag-spin {
+.tag-spinning {
   background: var(--spinning-bg);
   color: var(--spinning-text);
 }

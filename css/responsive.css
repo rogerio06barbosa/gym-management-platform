@@ -36,3 +36,9 @@
   }
 */    
 }
+
+@media (max-width: 30em) {
+    body>main>section>form {
+        background-color: white;
+    }
+}
