@@ -12,9 +12,7 @@ button {
   align-items: center;
   gap: 0.625rem;
 }
-/*
-.button,
-*/
+
 .main-button,
 .big-button,
 .main-big-button,
@@ -28,20 +26,7 @@ button {
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-/*
-.button {
-  padding: 0.5rem 1rem;
-  font-size: 0.8125rem;
-  background: transparent;
-  color: var(--secondary-text);
-  border: 0.5px solid var(--strong-border);
-}
 
-.button:hover {
-  color: var(--main-text);
-  border-color: var(--secondary-text);
-}
-*/
 .main-button {
   padding: 0.5rem 1rem;
   font-size: 0.8125rem;
@@ -98,15 +83,7 @@ button {
   color: var(--main-text);
   border-color: var(--secondary-text);
 }
-/*
-.hero-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-*/
+
 .btn {
     display: inline-block;
     padding: 10px 20px;
