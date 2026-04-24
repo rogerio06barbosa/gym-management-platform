@@ -11,6 +11,12 @@
   }
 }
 
+@media (max-width: 768px) {
+  .footer-links {
+    gap: 25px;
+  }
+}
+
 @media (max-width: 600px) {  
   .stats .container {
     grid-template-columns: 1fr;
@@ -20,7 +26,18 @@
   .classes-grid {
     grid-template-columns: 1fr;
   }
-  
+
+  .site-footer .container {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .footer-links {
+    gap: 20px;
+    justify-content: center;
+  }
+/*
   .main-hero {
     padding-top: 3rem;
     padding-bottom: 2.5rem;
@@ -38,7 +55,7 @@
 
 @media (max-width: 30em) {
     body>main>section>form {
-        background-color: white;
+        background-color: var(--card-bg);
     }
 }
 
@@ -61,4 +78,5 @@
   .nav-actions {
     gap: 10px;
   }
+*/    
 }
