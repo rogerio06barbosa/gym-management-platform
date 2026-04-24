@@ -142,10 +142,9 @@ button {
 }
 
 .btn-enroll {
-    padding: 12px 40px;
+    padding: 12px 30px;
     font-size: 1rem;
-    margin-right: 2em;
-    margin-bottom: 1em;
+    margin-bottom: 0em;
 }
 
 .btn-lg {

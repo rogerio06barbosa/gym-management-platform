@@ -8,9 +8,16 @@
 }
 
 .classes-section .container > h2 {
-  font-size: 2rem;
+  font-size: 2em;
   margin-bottom: 0.5rem;
   margin-top: 3em;
+  text-align: center;
+}
+
+.classes-container h2 {
+  font-size: 2em;
+  margin-bottom: 2rem;
+  margin-top: 2em;
   text-align: center;
 }
 

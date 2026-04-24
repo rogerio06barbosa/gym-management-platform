@@ -36,24 +36,22 @@
     object-fit: cover;   
     display: block;
 }
-/*
+  
 .class-card__footer {
     display: flex;
     justify-content: space-between; 
     align-items: center;
     margin-top: auto;
-    margin-left: 1em;
     padding-top: 10px;
-    border-top: 1px solid #eee;
+    border-top: 2px solid #eee;
 }
 
 .class-card__capacity {
     font-size: 1.1rem;
-    margin-bottom: 1em;
     color: #666;
     font-weight: 800;
 }
-*/
+
 .stat-card {
     flex: 1; 
 }

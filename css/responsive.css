@@ -20,7 +20,7 @@
   .classes-grid {
     grid-template-columns: 1fr;
   }
-/*
+  
   .main-hero {
     padding-top: 3rem;
     padding-bottom: 2.5rem;
@@ -33,12 +33,32 @@
   
   .main-buttons a {
     justify-content: center;
-  }
-*/    
+  }    
 }
 
 @media (max-width: 30em) {
     body>main>section>form {
         background-color: white;
     }
+}
+
+@media (max-width: 768px) {
+  .site-nav {
+    height: auto;
+    padding: 1rem 0;
+  }
+
+  .site-nav .container {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
 }
