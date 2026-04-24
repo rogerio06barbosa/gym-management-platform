@@ -29,4 +29,4 @@ The project is divided into the following HTML files:
 * Styles are modularized into several files within the `css/` folder to facilitate the maintenance of specific components (`cards`, `buttons`, `nav`, `footer`, `forms`, etc.).
 
 ### Notes
-> While navigating, you can use the top menu `nav`, to jump between **Home Page**, **Classes** (`schedule.html`), and the **Login** area. All `enroll` buttons in the classes section currently redirect to the **Classes Schedule** page.
+> While navigating, you can use the top menu `nav`, to jump between **Home Page** (`index.html`), **Classes** (`schedule.html`), and the **Login** area (`login.html`). All `enroll` buttons in the classes section currently redirect to the **Classes Schedule** page.
