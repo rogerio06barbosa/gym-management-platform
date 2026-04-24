@@ -5,18 +5,18 @@
   font-size: 0.75rem;
 }
 
-.rating .color-a {
-  color: #9e96e0;
+.rating.color-a { 
+  color: #9e96e0; 
 }
 
-.rating .color-b {
-  color: #3db882;
+.rating.color-b {
+   color: #3db882; 
 }
 
-.rating .color-c {
-  color: #c98a1a;
+.rating.color-c {
+   color: #c98a1a; 
 }
 
-.rating .color-d {
-  color: #c96090;
-}
+.rating.color-d {
+   color: #c96090; 
+  }

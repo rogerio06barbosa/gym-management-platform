@@ -26,3 +26,15 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
+
+@media (max-width: 600px) {
+  .stats-bar {
+    margin: 0;
+    padding: 20px 0;
+  }
+
+  .stats-bar .container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
