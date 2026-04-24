@@ -63,7 +63,7 @@ button {
   border: 0.5px solid var(--strong-border);
 }
 
-.big.button:hover {
+.big-button:hover {
   color: var(--main-text);
   border-color: var(--secondary-text);
 }

@@ -15,5 +15,5 @@
 
 .links-menu a:hover,
 .links-menu a[aria-current="page"] {
-  color: var(--texto-principal);
+  color: var(--main-text); 
 }
