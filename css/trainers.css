@@ -7,8 +7,9 @@
 }
 
 .trainers-section .container > h2 {
-  font-size: 1.125rem;
-  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  margin-bottom: 2em;
+  text-align: center;
 }
 
 .trainers-list {

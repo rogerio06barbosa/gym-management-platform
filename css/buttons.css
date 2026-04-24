@@ -81,6 +81,11 @@ button {
 }
 
 .small-button {
+  display: inline-block; 
+  text-align: center;
+  border-radius: var(--small-corner); 
+  transition: all 0.2s ease;
+  cursor: pointer;
   padding: 0.3125rem 0.75rem;
   font-size: 0.75rem;
   background: transparent;
@@ -89,6 +94,7 @@ button {
 }
 
 .small-button:hover {
+  background: var(--strong-border); 
   color: var(--main-text);
   border-color: var(--secondary-text);
 }

@@ -47,9 +47,3 @@ body>main>section>form h1,
     text-align: center;
     padding-top: 1em;
 }
-
-@media (max-width: 30em) {
-    body>main>section>form {
-        background-color: white;
-    }
-}

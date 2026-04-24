@@ -8,34 +8,40 @@
 }
 
 .classes-section .container > h2 {
-  font-size: 1.125rem;
+  font-size: 2rem;
   margin-bottom: 0.5rem;
+  margin-top: 3em;
+  text-align: center;
 }
 
 .classes-section .container > a {
   font-size: 0.8125rem;
-  color: var(--texto-secundario);
-  border: 0.5px solid var(--borda-forte);
+  color: var(--secondary-text);
+  border: 0.5px solid var(--strong-border);
   padding: 0.3125rem 0.75rem;
-  border-radius: var(--canto-pequeno);
+  border-radius: var(--small-corner);
   display: inline-block;
   margin-bottom: 1.5rem;
   transition: color 0.15s;
+  display: table;      
+  margin-left: auto;   
+  margin-right: auto;
+  margin-top: 2em;
 }
 
 .classes-section .container > a:hover {
-  color: var(--texto-principal);
+  color: var(--main-text);
 }
 
 /*
-.classes-list {
+.classes-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
 }
 */
 
-.classes-list {
+.classes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
