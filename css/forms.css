@@ -7,11 +7,19 @@ body>main>section>form {
     width: 20em;
 }
 
+body>main>section>form h1,
+#login h1 {
+    text-align: center;
+    font-weight: bold;
+    padding-top: 1em;
+}
+
 body>main>section>form label {
     padding: 1em;
 }
 
-body>main>section>form label, body>main>section>form input {
+body>main>section>form label,
+body>main>section>form input {
     display: block;
 }
 
@@ -25,25 +33,25 @@ body>main>section>form input {
     font-size: 1em;
 }
 
-body>main>section>form button {
-    width: calc(100% - 2em);
-
-    background-color: #a38754;
-    color: white;
-
-    border: none;
-    border-radius: var(--small-corner);
-    margin: 1em;
-    padding: 1em;
-}
-
 body>main>section>form input:focus {
     outline: none;
     border-bottom: 1px solid #a38754;
 }
 
-body>main>section>form h1,
-#login h1 {
-    text-align: center;
-    padding-top: 1em;
+body>main>section>form button {
+    width: calc(100% - 2em);
+    background-color: #a38754;
+    color: white;
+    border: none;
+    border-radius: var(--small-corner);
+    font-weight: bold;
+    margin: 1em;
+    padding: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body>main>section>form button:hover {
+    background-color: black;
+    transform: translateY(-2px);
 }
