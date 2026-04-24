@@ -55,10 +55,9 @@
     font-weight: 20em;
     color: lightgray;
 }
-
-
+/*
 footer {
-  border-top: 0.5px solid var(--borda);
+  border-top: 0.5px solid var(--border);
   padding-top: 2rem;
   padding-bottom: 2rem;
 }
@@ -72,10 +71,10 @@ footer .container {
 }
 
 footer strong {
-  font-family: var(--fonte-mono);
+  font-family: var(--mono-font);
   font-size: 0.8125rem;
   letter-spacing: 0.1em;
-  color: var(--texto-discreto);
+  color: var(--discrete-text);
 }
 
 footer ul {
@@ -85,10 +84,11 @@ footer ul {
 
 footer ul a {
   font-size: 0.75rem;
-  color: var(--texto-discreto);
+  color: var(--discrete-text);
   transition: color 0.15s ease;
 }
 
 footer ul a:hover {
-  color: var(--texto-secundario);
+  color: var(--secondary-text);
 }
+*/

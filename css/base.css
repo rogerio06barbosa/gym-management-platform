@@ -48,11 +48,11 @@ body {
 }
 
 body {
-  font-family: var(--fonte-texto);
+  font-family: var(--text-font);
   font-weight: 400;
   line-height: 1.6;
-  background-color: var(--fundo-principal);
-  color: var(--texto-principal);
+  background-color: var(--main-bg);
+  color: var(--main-text);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
@@ -68,14 +68,14 @@ a {
 
 .top-badge {
   display: inline-flex;
-  font-family: var(--fonte-mono);
+  font-family: var(--mono-font);
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
-  color: var(--texto-discreto);
-  background: var(--fundo-cartao);
-  border: 0.5px solid var(--borda);
+  color: var(--discrete-text);
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
   padding: 0.3125rem 0.875rem;
-  border-radius: var(--canto-circulo);
+  border-radius: var(--circle-corner);
   margin-bottom: 1.75rem;
 }
 
@@ -107,13 +107,13 @@ a {
     text-align: center;
 }
 
-.estatisticas {
+.stats {
   padding-top: 2rem;
   padding-bottom: 2rem;
-  border-bottom: 0.5px solid var(--borda);
+  border-bottom: 0.5px solid var(--border);
 }
 
-.estatisticas .container {
+.stats .container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
@@ -140,12 +140,12 @@ h5,
 h6 {
   font-weight: 500;
   line-height: 1.2;
-  color: var(--texto-principal);
+  color: var(--main-text);
 }
 
 .container {
   width: 100%;
-  max-width: var(--largura-max);
+  max-width: var(--max-width);
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.5rem;
@@ -163,11 +163,11 @@ h6 {
   white-space: nowrap;
   border: 0;
 }
-
+/* 
 .destaque-principal {
   padding-top: 5rem;
   padding-bottom: 4rem;
-  border-bottom: 0.5px solid var(--borda);
+  border-bottom: 0.5px solid var(--border);
   text-align: center;
 }
 
@@ -185,27 +185,26 @@ h6 {
 
 .destaque-principal > .container > p {
   font-size: 1rem;
-  color: var(--texto-secundario);
+  color: var(--secondary-text);
   max-width: 480px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: 2.25rem;
   line-height: 1.6;
 }
-
-
+*/
 .classes-section {
   padding-top: 3rem;
   padding-bottom: 3rem;
-  border-bottom: 0.5px solid var(--borda);
+  border-bottom: 0.5px solid var(--border);
 }
 
-.seccao-aulas .container > h2 {
+.classes-section .container > h2 {
   font-size: 1.125rem;
   margin-bottom: 0.5rem;
 }
 
-.seccao-aulas .container > a {
+.classes-section .container > a {
   font-size: 0.8125rem;
   color: var(--texto-secundario);
   border: 0.5px solid var(--borda-forte);
@@ -216,11 +215,11 @@ h6 {
   transition: color 0.15s;
 }
 
-.seccao-aulas .container > a:hover {
+.classes-section .container > a:hover {
   color: var(--texto-principal);
 }
 
-.grelha-aulas {
+.classes-list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.75rem;
@@ -236,7 +235,7 @@ h6 {
   margin-bottom: 1.5rem;
 }
 
-.lista-treinadores {
+.trainers-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;

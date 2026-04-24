@@ -11,19 +11,19 @@
   }
 }
 
-@media (max-width: 600px) {
-  .destaque-principal {
-    padding-top: 3rem;
-    padding-bottom: 2.5rem;
-  }
-  
-  .estatisticas .container {
+@media (max-width: 600px) {  
+  .stats .container {
     grid-template-columns: 1fr;
     gap: 0.625rem;
   }
   
-  .grelha-aulas {
+  .classes-grid {
     grid-template-columns: 1fr;
+  }
+/*
+  .destaque-principal {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
   }
   
   .botoes-destaque {
@@ -34,4 +34,5 @@
   .botoes-destaque a {
     justify-content: center;
   }
+*/    
 }

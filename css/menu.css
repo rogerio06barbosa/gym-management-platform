@@ -9,7 +9,7 @@
 
 .links-menu a {
   font-size: 0.8125rem;
-  color: var(--texto-secundario);
+  color: var(--secondary-text);
   transition: color 0.15s ease;
 }
 
