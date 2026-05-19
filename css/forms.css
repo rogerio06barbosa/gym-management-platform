@@ -34,6 +34,8 @@ body>main>section>form input {
     margin-top: 1em;
     width: 100%;
     font-size: 1em;
+    padding-left: 0.5em;
+    box-sizing: border-box;
 }
 
 body>main>section>form input:focus {
