@@ -13,6 +13,14 @@ CREATE TABLE classes (
   image_path TEXT                         -- Image logo
 );
 
+CREATE TABLE class_enrollments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    class_id INT NOT NULL,
+    enrollment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE KEY unique_enrollment (user_id, class_id)
+);
+
 INSERT INTO classes (name, category, day, time_start, time_end, location, capacity, enrolled, image_path)
 VALUES 
 ('Morning Flow', 'YOGA', 'Mon', '07:00', '08:30', 'Studio A10', 15, 12, '../content/images/yoga.jpg'),

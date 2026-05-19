@@ -58,6 +58,20 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
   </header>
 
 <main>
+  <?php session_start(); ?>
+  <?php if (isset($_SESSION['success_message'])): ?>
+      <div class="alert alert-success">
+          <?= $_SESSION['success_message']; ?>
+          <?php unset($_SESSION['success_message']); ?>
+      </div>
+  <?php endif; ?>
+  <?php if (isset($_SESSION['error_message'])): ?>
+      <div class="alert alert-error">
+          <?= $_SESSION['error_message']; ?>
+          <?php unset($_SESSION['error_message']); ?>
+      </div>
+  <?php endif; ?>
+
   <section class="classes-container">
     <div class="container">
       <header class="classes-filter">
@@ -82,7 +96,14 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
           </p>
           <footer class="class-card__footer">
             <span class="class-card__capacity"><?= $class['enrolled']?> / <?= $class['capacity']?> spots</span>
-            <a href="schedule.html" class="btn btn-ghost btn-enroll">Enroll</a>
+            <form action="enroll.php" method="POST" style="display:inline;">
+              <input type="hidden" name="class_id" value="<?= $class['id'] ?>">
+              <?php if ($class['enrolled'] >= $class['capacity']): ?>
+                  <button type="button" class="btn btn-ghost btn-enroll" disabled>Sold Out</button>
+              <?php else: ?>
+                  <button type="submit" class="btn btn-ghost btn-enroll">Enroll</button>
+              <?php endif; ?>
+            </form>
           </footer>
         </article>
         <?php endforeach; ?>
