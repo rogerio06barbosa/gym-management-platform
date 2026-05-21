@@ -10,16 +10,16 @@ CREATE TABLE classes (
   time_end TEXT,                          -- Ex: "08:30"
   location TEXT,                          -- Ex: "Studio A10"
   capacity INTEGER,                       -- Total capacity spots (depends on location)
-  enrolled INTEGER DEFAULT 0,             -- Current enrolled pots 
+  enrolled INTEGER DEFAULT 0,             -- Current enrolled spots 
   image_path TEXT                         -- Image logo
 );
 
 CREATE TABLE class_enrollments (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
-    class_id INT NOT NULL,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,  
+    user_id INTEGER NOT NULL,
+    class_id INTEGER NOT NULL,
     enrollment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE KEY unique_enrollment (user_id, class_id)
+    CONSTRAINT unique_enrollment UNIQUE (user_id, class_id) 
 );
 
 INSERT INTO classes (name, category, day, time_start, time_end, location, capacity, enrolled, image_path)

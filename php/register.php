@@ -67,7 +67,7 @@
   <header>
     <nav class="site-nav" aria-label="Main navigation">
       <div class="container">
-        <a href="index.php" class="nav-logo" aria-label="Apex Gym home">
+        <a href="../index.php" class="nav-logo" aria-label="Apex Gym home">
           <img src="../content/images/logo2_nobg.png" alt="Apex Gym logo">
         </a>
         <ul class="nav-links">

@@ -4,7 +4,7 @@ $database_file = 'gym.db';
 
 try {
     // 1. Create or open a connection to sqlite
-    $db = new PDO("sqlite:" . "../database/" . $database_file);
+    $db = new PDO("sqlite:" . __DIR__ . "/../database/" . $database_file);
 
     // 2. Configure PDO to catch errors
     // Helps debugging SQL

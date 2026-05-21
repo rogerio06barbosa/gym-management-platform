@@ -1,10 +1,12 @@
 <?php
-require_once 'php/session.php';
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
+require_once __DIR__ . '/php/db.php';
+require_once __DIR__ . '/php/session.php';
 $session = new Session();
 
-require_once 'php/db.php';
-
-// Fetch classes
 $stmt = $db->prepare("SELECT * FROM classes ORDER BY id ASC LIMIT 4");
 $stmt->execute();
 $upcoming_classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -174,8 +176,8 @@ function trainer_color(int $index): string {
             <?php foreach ($trainers as $index => $trainer):
               $color = trainer_color($index);
               $words    = explode(' ', trim($trainer['name']));
-              $initials = implode('', array_map(fn($w) => mb_strtoupper(mb_substr($w, 0, 1)), $words));
-              $initials = mb_substr($initials, 0, 3); 
+              $initials = implode('', array_map(fn($w) => strtoupper(substr($w, 0, 1)), $words));
+              $initials = substr($initials, 0, 3); 
             ?>
             <li>
               <div class="trainer-card">
