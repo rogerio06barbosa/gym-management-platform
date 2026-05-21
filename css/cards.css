@@ -148,3 +148,21 @@
   color: var(--main-text);
   border-color: var(--secondary-text);
 }
+
+.boxing-card {
+  border-left: 3px solid var(--boxing-text);
+  background: linear-gradient(135deg, #220f1a 0%, var(--card-bg) 60%);
+}
+
+.boxing-card:hover {
+  border-color: var(--boxing-text);
+}
+
+.crossfit-card {
+  border-left: 3px solid var(--crossfit-text);
+  background: linear-gradient(135deg, #0a1f12 0%, var(--card-bg) 60%);
+}
+
+.crossfit-card:hover {
+  border-color: var(--crossfit-text);
+}

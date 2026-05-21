@@ -1,0 +1,336 @@
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+  margin-bottom: 1.5rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 2rem;
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  transition: color 0.15s;
+}
+.back-link:hover { color: var(--main-text); }
+
+.container--narrow {
+  max-width: 680px;
+}
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--small-corner);
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+.alert-success {
+  background: var(--hiit-bg);
+  color: var(--hiit-text);
+  border: 0.5px solid #1a422b;
+}
+.alert-error {
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 0.5px solid var(--error-border);
+}
+
+.dashboard-header {
+  padding: 3rem 0 2rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.dashboard-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.dashboard-hero__text h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.dashboard-hero__text .section-eyebrow {
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--discrete-text);
+  margin-bottom: 0.25rem;
+}
+
+.trainer-spec {
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+  margin-top: 0.25rem;
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+}
+
+.dashboard-action-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--medium-corner);
+  padding: 1.25rem;
+  transition: border-color 0.15s ease;
+  text-decoration: none;
+}
+.dashboard-action-card:hover {
+  border-color: var(--strong-border);
+}
+
+.action-icon { font-size: 1.5rem; margin-bottom: 0.25rem; }
+.action-label { font-size: 0.9375rem; font-weight: 500; color: var(--main-text); }
+.action-desc  { font-size: 0.75rem; color: var(--secondary-text); }
+
+.dashboard-schedule {
+  padding: 2.5rem 0;
+}
+
+.dashboard-schedule h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.schedule-table-wrapper {
+  overflow-x: auto;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.schedule-table th {
+  text-align: left;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 0.5px solid var(--strong-border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--secondary-text);
+  white-space: nowrap;
+}
+
+.schedule-table td {
+  padding: 0.75rem;
+  border-bottom: 0.5px solid var(--border);
+  vertical-align: middle;
+}
+
+.schedule-table tbody tr:hover td {
+  background: var(--hover-bg);
+}
+
+.schedule-name { font-weight: 500; }
+
+.capacity-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 100px;
+}
+
+.capacity-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.capacity-bar__fill {
+  height: 100%;
+  background: var(--hiit-text);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.capacity-bar__fill.full {
+  background: var(--error-text);
+}
+
+.capacity-full { color: var(--error-text); font-weight: 500; }
+
+.roster-section {
+  padding: 2rem 0 4rem;
+}
+
+.roster-summary {
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  margin: 1rem 0;
+}
+
+.roster-card {
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--medium-corner);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.roster-class-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.roster-class-meta {
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  font-weight: 400;
+}
+
+.roster-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.roster-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 0.5px solid var(--strong-border);
+  font-size: 0.75rem;
+  color: var(--secondary-text);
+  font-weight: 500;
+}
+
+.roster-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.roster-table tbody tr:last-child td { border-bottom: none; }
+.roster-table tbody tr:hover td { background: var(--hover-bg); }
+
+.trainer-edit-section {
+  padding: 2rem 0 4rem;
+}
+
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--medium-corner);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.trainer-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.form-field input[type="text"],
+.form-field textarea {
+  background: var(--card-bg);
+  border: 0.5px solid var(--strong-border);
+  border-radius: var(--small-corner);
+  color: var(--main-text);
+  padding: 0.625rem 0.75rem;
+  font-family: var(--text-font);
+  font-size: 0.9375rem;
+  transition: border-color 0.15s;
+  width: 100%;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: #a38754;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: var(--secondary-text);
+}
+
+.char-count {
+  font-size: 0.75rem;
+  color: var(--discrete-text);
+  text-align: right;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.avatar-lg { width: 48px;  height: 48px;  font-size: 0.9rem; }
+.avatar-xl { width: 72px;  height: 72px;  font-size: 1.25rem; }
+
+.avatar.color-a { background: #1e1b30; color: #9e96e0; }
+.avatar.color-b { background: #0d2318; color: #3db882; }
+.avatar.color-c { background: #271c08; color: #c98a1a; }
+.avatar.color-d { background: #281220; color: #c96090; }
+
+@media (max-width: 900px) {
+  .dashboard-stats   { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-actions { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .dashboard-stats   { grid-template-columns: repeat(2, 1fr); }
+  .dashboard-actions { grid-template-columns: 1fr; }
+  .dashboard-hero    { flex-direction: column; align-items: flex-start; }
+
+  .roster-table th:nth-child(4),
+  .roster-table td:nth-child(4) { display: none; } 
+
+  .schedule-table th:nth-child(5),
+  .schedule-table td:nth-child(5) { display: none; }
+}

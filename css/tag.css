@@ -29,3 +29,13 @@
   background: var(--pilates-bg);
   color: var(--pilates-text);
 }
+
+.tag-boxing {
+  background: var(--boxing-bg);
+  color: var(--boxing-text);
+}
+
+.tag-crossfit {
+  background: var(--crossfit-bg);
+  color: var(--crossfit-text);
+}

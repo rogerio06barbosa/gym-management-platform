@@ -13,17 +13,17 @@
     public string $phone;
     public string $email;
 
-    public function __construct(int $id, string $firstName, string $lastName, string $address, string $city, string $state, string $country, string $postalcode, string $phone, string $email)
+    public function __construct(int $id, string $firstName, string $lastName, ?string $address, ?string $city, ?string $state, ?string $country, ?string $postalcode, ?string $phone, string $email)
     {
       $this->id = $id;
       $this->firstName = $firstName;
       $this->lastName = $lastName;
-      $this->address = $address;
-      $this->city = $city;
-      $this->state = $state;
-      $this->country = $country;
-      $this->postalcode = $postalcode;
-      $this->phone = $phone;
+      $this->address = $address ?? '';
+      $this->city = $city ?? '';
+      $this->state = $state ?? '';
+      $this->country = $country ?? '';
+      $this->postalcode = $postalcode ?? '';
+      $this->phone = $phone ?? '';
       $this->email = $email;
     }
 

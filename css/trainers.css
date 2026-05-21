@@ -17,3 +17,154 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 0.75rem;
 }
+
+.back-link {
+  display: inline-block;
+  margin-top: 2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  transition: color 0.15s;
+}
+.back-link:hover { color: var(--main-text); }
+
+.trainer-profile {
+  padding: 2rem 0 3rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.trainer-profile__header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.trainer-profile__meta h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.trainer-profile__spec {
+  font-size: 0.9375rem;
+  color: var(--secondary-text);
+  margin-bottom: 0.5rem;
+}
+
+.trainer-profile__rating {
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.trainer-profile__rating .stars {
+  color: #c98a1a;
+  letter-spacing: 2px;
+}
+
+.trainer-profile__bio {
+  max-width: 640px;
+}
+
+.trainer-profile__bio h2 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+.trainer-profile__bio p {
+  font-size: 0.9375rem;
+  color: var(--main-text);
+  line-height: 1.7;
+}
+
+.avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.avatar-lg { width: 48px;  height: 48px;  font-size: 0.9rem; }
+.avatar-xl { width: 72px;  height: 72px;  font-size: 1.25rem; }
+
+.avatar.color-a { background: #1e1b30; color: #9e96e0; }
+.avatar.color-b { background: #0d2318; color: #3db882; }
+.avatar.color-c { background: #271c08; color: #c98a1a; }
+.avatar.color-d { background: #281220; color: #c96090; }
+
+.trainer-classes {
+  padding: 2.5rem 0 4rem;
+}
+
+.trainer-classes h2 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+.section-trainers {
+  padding: 2.5rem 0 4rem;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-eyebrow {
+  font-family: var(--mono-font);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--discrete-text);
+  margin-bottom: 0.4rem;
+}
+
+.section-header h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.trainer-card__info {
+  flex: 1;
+  text-align: center;
+}
+
+.trainer-card__name {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.trainer-card__spec {
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  margin-top: 0.2rem;
+}
+
+.trainer-card__rating {
+  font-size: 0.8125rem;
+  color: var(--secondary-text);
+  margin-top: 0.2rem;
+}
+
+.trainer-card__rating .stars {
+  color: #c98a1a;
+}
+
+.empty-state {
+  font-size: 0.9375rem;
+  color: var(--secondary-text);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+main {
+  padding-bottom: 4rem;
+}

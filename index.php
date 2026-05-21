@@ -11,12 +11,10 @@ $stmt = $db->prepare("SELECT * FROM classes ORDER BY id ASC LIMIT 4");
 $stmt->execute();
 $upcoming_classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Fetch trainers
 $stmt = $db->prepare("SELECT * FROM trainers ORDER BY id ASC");
 $stmt->execute();
 $trainers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-// Fetch stats
 $total_classes = $db->query("SELECT COUNT(*) FROM classes")->fetchColumn();
 $total_trainers = $db->query("SELECT COUNT(*) FROM trainers")->fetchColumn();
 $total_equipment = $db->query("SELECT COUNT(*) FROM equipment WHERE status = 'available'")->fetchColumn();
@@ -82,6 +80,9 @@ function trainer_color(int $index): string {
             <span class="nav-username">
               <?= htmlspecialchars($session->getName() ?? 'Account') ?>
             </span>
+            <?php if ($session->isTrainer()): ?>
+              <a href="php/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
+            <?php endif; ?>
             <a href="php/logout.php" class="btn btn-ghost">Log out</a>
           <?php else: ?>
             <a href="php/login.php" class="btn btn-ghost btn-login">Log in</a>
@@ -107,7 +108,7 @@ function trainer_color(int $index): string {
           <?php if (!$session->isLoggedIn()): ?>
             <a href="php/register.php" class="btn btn-primary btn-lg">Get started</a>
           <?php endif; ?>
-          <a href="php/schedule.php" class="btn btn-ghost btn-lg">Browse classes</a>
+          <a href="php/schedule.php" class="btn btn-gold btn-lg">Browse classes</a>
         </div>
       </div>
     </section>
