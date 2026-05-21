@@ -1,15 +1,20 @@
 <?php
-session_start();
+require_once 'php/session.php';
+$session = new Session();
+
 require_once 'php/db.php';
 
+// Fetch classes
 $stmt = $db->prepare("SELECT * FROM classes ORDER BY id ASC LIMIT 4");
 $stmt->execute();
 $upcoming_classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+// Fetch trainers
 $stmt = $db->prepare("SELECT * FROM trainers ORDER BY id ASC");
 $stmt->execute();
 $trainers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+// Fetch stats
 $total_classes = $db->query("SELECT COUNT(*) FROM classes")->fetchColumn();
 $total_trainers = $db->query("SELECT COUNT(*) FROM trainers")->fetchColumn();
 $total_equipment = $db->query("SELECT COUNT(*) FROM equipment WHERE status = 'available'")->fetchColumn();
@@ -66,19 +71,19 @@ function trainer_color(int $index): string {
 
         <ul class="nav-links">
           <li><a href="php/schedule.php">Classes</a></li>
-          <li><a href="trainers.php">Trainers</a></li>
-          <li><a href="equipment.php">Equipment</a></li>
+          <li><a href="php/trainers.php">Trainers</a></li>
+          <li><a href="php/equipment.php">Equipment</a></li>
         </ul>
 
         <div class="nav-actions">
-          <?php if (isset($_SESSION['user_id'])): ?>
+          <?php if ($session->isLoggedIn()): ?>
             <span class="nav-username">
-              <?= htmlspecialchars($_SESSION['username'] ?? 'Account') ?>
+              <?= htmlspecialchars($session->getName() ?? 'Account') ?>
             </span>
             <a href="php/logout.php" class="btn btn-ghost">Log out</a>
           <?php else: ?>
-            <a href="login.php" class="btn btn-ghost btn-login">Log in</a>
-            <a href="register.php" class="btn btn-primary btn-register">Join now</a>
+            <a href="php/login.php" class="btn btn-ghost btn-login">Log in</a>
+            <a href="php/register.php" class="btn btn-primary btn-register">Join now</a>
           <?php endif; ?>
         </div>
 
@@ -97,7 +102,9 @@ function trainer_color(int $index): string {
           Browse fitness classes, check equipment availability, and book personal trainers — all in one place.
         </p>
         <div class="hero__actions">
-          <a href="register.php" class="btn btn-primary btn-lg">Get started</a>
+          <?php if (!$session->isLoggedIn()): ?>
+            <a href="php/register.php" class="btn btn-primary btn-lg">Get started</a>
+          <?php endif; ?>
           <a href="php/schedule.php" class="btn btn-ghost btn-lg">Browse classes</a>
         </div>
       </div>
@@ -105,22 +112,18 @@ function trainer_color(int $index): string {
 
     <section class="stats-bar" aria-label="Gym statistics">
       <div class="container">
-
         <div class="stat-card">
-          <p class="stat-card__number"><?= htmlspecialchars($total_classes) ?></p>
+          <p class="stat-card__number"><?= htmlspecialchars((string)$total_classes) ?></p>
           <p class="stat-card__label">Classes this week</p>
         </div>
-
         <div class="stat-card">
-          <p class="stat-card__number"><?= htmlspecialchars($total_trainers) ?></p>
+          <p class="stat-card__number"><?= htmlspecialchars((string)$total_trainers) ?></p>
           <p class="stat-card__label">Active trainers</p>
         </div>
-
         <div class="stat-card">
-          <p class="stat-card__number"><?= htmlspecialchars($total_equipment) ?></p>
+          <p class="stat-card__number"><?= htmlspecialchars((string)$total_equipment) ?></p>
           <p class="stat-card__label">Equipment available</p>
         </div>
-
       </div>
     </section>
 
@@ -185,7 +188,7 @@ function trainer_color(int $index): string {
                   <?= str_repeat('★', (int)round($trainer['rating'] ?? 5)) ?>
                   <?= number_format((float)($trainer['rating'] ?? 5), 1) ?>
                 </p>
-                <a href="trainer.php?id=<?= (int)$trainer['id'] ?>">View profile</a>
+                <a href="php/trainer.php?id=<?= (int)$trainer['id'] ?>">View profile</a>
               </div>
             </li>
             <?php endforeach; ?>
@@ -194,8 +197,8 @@ function trainer_color(int $index): string {
 
       </div>
     </section>
-
   </main>
+
   <footer class="site-footer">
     <div class="container">
       <span class="footer-brand">APEX GYM</span>
@@ -210,5 +213,19 @@ function trainer_color(int $index): string {
     </div>
   </footer>
 
+  <?php if (!empty($session->getMessages())): ?>
+    <div id="toast-container">
+      <?php foreach ($session->getMessages() as $msg): ?>
+        <div class="toast-notification toast-<?= htmlspecialchars($msg['type']) ?>">
+          <?= htmlspecialchars($msg['text']) ?>
+        </div>
+      <?php endforeach; ?>
+    </div>
+    <script>
+      setTimeout(() => {
+        document.querySelectorAll('.toast-notification').forEach(t => t.remove());
+      }, 4000);
+    </script>
+  <?php endif; ?>
 </body>
 </html>

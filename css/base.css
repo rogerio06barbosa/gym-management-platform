@@ -24,6 +24,9 @@
   --circle-corner: 100px;
   --text-font: 'DM Sans', sans-serif;
   --mono-font: 'DM Mono', monospace;
+  --error-bg: #2b1414;
+  --error-text: #e67575;
+  --error-border: #4d2626;
 }
 
 *,

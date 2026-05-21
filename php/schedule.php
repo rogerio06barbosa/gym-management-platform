@@ -41,17 +41,17 @@ $classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <header>
     <nav class="site-nav" aria-label="Main navigation">
       <div class="container">
-        <a href="../index.html" class="nav-logo" aria-label="Apex Gym home">
+        <a href="index.php" class="nav-logo" aria-label="Apex Gym home">
           <img src="../content/images/logo2_nobg.png" alt="Apex Gym logo">
         </a>
         <ul class="nav-links">
-          <li><a href="schedule.html">Classes</a></li>
-          <li><a href="trainers.html">Trainers</a></li>
-          <li><a href="equipment.html">Equipment</a></li>
+          <li><a href="schedule.php">Classes</a></li>
+          <li><a href="trainers.php">Trainers</a></li>
+          <li><a href="equipment.php">Equipment</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="login.html" class="btn btn-ghost btn-login">Log in</a>
-          <a href="register.html" class="btn btn-primary btn-register">Join now</a>
+          <a href="login.php" class="btn btn-ghost btn-login">Log in</a>
+          <a href="register.php" class="btn btn-primary btn-register">Join now</a>
         </div>
       </div>
     </nav>

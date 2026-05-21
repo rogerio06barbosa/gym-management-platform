@@ -1,4 +1,5 @@
 DROP TABLE IF EXISTS classes;
+DROP TABLE IF EXISTS class_enrollments;
 
 CREATE TABLE classes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,   -- id for each class
