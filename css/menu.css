@@ -9,11 +9,11 @@
 
 .links-menu a {
   font-size: 0.8125rem;
-  color: var(--texto-secundario);
+  color: var(--secondary-text);
   transition: color 0.15s ease;
 }
 
 .links-menu a:hover,
 .links-menu a[aria-current="page"] {
-  color: var(--texto-principal);
+  color: var(--main-text); 
 }

@@ -123,7 +123,7 @@
             <option value="evening" <?= $time_filter === 'evening' ? 'selected' : '' ?>>Evening (After 18:00)</option>
           </select>
           
-          <a href="schedule.php" class="btn btn-ghost btn-sm">Clear</a>
+          <a href="schedule.php" class="btn filter-btn">Clear</a>
         </div>
       </header>
 

@@ -7,97 +7,81 @@ button {
   background: none;
 }
 
-.botoes-menu {
+.menu-buttons {
   display: flex;
   align-items: center;
   gap: 0.625rem;
 }
 
-.botao,
-.botao-principal,
-.botao-grande,
-.botao-grande-principal,
-.botao-pequeno {
+.main-button,
+.big-button,
+.main-big-button,
+.small-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: 500;
-  border-radius: var(--canto-pequeno);
+  border-radius: var(--small-corner);
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
-.botao {
+.main-button {
   padding: 0.5rem 1rem;
   font-size: 0.8125rem;
-  background: transparent;
-  color: var(--texto-secundario);
-  border: 0.5px solid var(--borda-forte);
+  background: var(--main-text);
+  color: var(--main-bg);
+  border: 0.5px solid var(--main-text);
 }
 
-.botao:hover {
-  color: var(--texto-principal);
-  border-color: var(--texto-secundario);
+.main-button:hover {
+  background: var(--hover-text);
+  border-color: var(--hover-text);
 }
 
-.botao-principal {
-  padding: 0.5rem 1rem;
-  font-size: 0.8125rem;
-  background: var(--texto-principal);
-  color: var(--fundo-principal);
-  border: 0.5px solid var(--texto-principal);
-}
-
-.botao-principal:hover {
-  background: var(--texto-hover);
-  border-color: var(--texto-hover);
-}
-
-.botao-grande {
+.big-button {
   padding: 0.75rem 1.75rem;
   font-size: 0.9375rem;
   background: transparent;
-  color: var(--texto-secundario);
-  border: 0.5px solid var(--borda-forte);
+  color: var(--secondary-text);
+  border: 0.5px solid var(--strong-border);
 }
 
-.botao-grande:hover {
-  color: var(--texto-principal);
-  border-color: var(--texto-secundario);
+.big-button:hover {
+  color: var(--main-text);
+  border-color: var(--secondary-text);
 }
 
-.botao-grande-principal {
+.main-big-button {
   padding: 0.75rem 1.75rem;
   font-size: 0.9375rem;
-  background: var(--texto-principal);
-  color: var(--fundo-principal);
-  border: 0.5px solid var(--texto-principal);
+  background: var(--main-text);
+  color: var(--main-bg);
+  border: 0.5px solid var(--main-text);
 }
 
-.botao-grande-principal:hover {
-  background: var(--texto-hover);
+.main-big-button:hover {
+  background: var(--hover-text);
 }
 
-.botao-pequeno {
+.small-button {
+  display: inline-block; 
+  text-align: center;
+  border-radius: var(--small-corner); 
+  transition: all 0.2s ease;
+  cursor: pointer;
   padding: 0.3125rem 0.75rem;
   font-size: 0.75rem;
   background: transparent;
-  color: var(--texto-secundario);
-  border: 0.5px solid var(--borda-forte);
+  color: var(--secondary-text);
+  border: 0.5px solid var(--strong-border);
 }
 
-.botao-pequeno:hover {
-  color: var(--texto-principal);
-  border-color: var(--texto-secundario);
-}
-
-.botoes-destaque {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+.small-button:hover {
+  background: var(--strong-border); 
+  color: var(--main-text);
+  border-color: var(--secondary-text);
 }
 
 .btn {
@@ -135,10 +119,9 @@ button {
 }
 
 .btn-enroll {
-    padding: 12px 40px;
+    padding: 12px 20px;
     font-size: 1rem;
-    margin-right: 2em;
-    margin-bottom: 1em;
+    margin-bottom: 0em;
 }
 
 .btn-lg {
