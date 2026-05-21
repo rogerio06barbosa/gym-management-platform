@@ -4,23 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="css/base.css" rel="stylesheet">
-  <link href="css/badge.css" rel="stylesheet">
-  <link href="css/buttons.css" rel="stylesheet">
-  <link href="css/cards.css" rel="stylesheet">
-  <link href="css/classes.css" rel="stylesheet">
-  <link href="css/filter.css" rel="stylesheet">
-  <link href="css/footer.css" rel="stylesheet">
-  <link href="css/forms.css" rel="stylesheet">
-  <link href="css/hero.css" rel="stylesheet">
-  <link href="css/menu.css" rel="stylesheet">
-  <link href="css/nav.css" rel="stylesheet">
-  <link href="css/profile.css" rel="stylesheet">
-  <link href="css/rating.css" rel="stylesheet">
-  <link href="css/stats.css" rel="stylesheet">
-  <link href="css/tag.css" rel="stylesheet">
-  <link href="css/trainers.css" rel="stylesheet">
-  <link href="css/responsive.css" rel="stylesheet">
+  <link href="../css/base.css" rel="stylesheet">
+  <link href="../css/badge.css" rel="stylesheet">
+  <link href="../css/buttons.css" rel="stylesheet">
+  <link href="../css/cards.css" rel="stylesheet">
+  <link href="../css/classes.css" rel="stylesheet">
+  <link href="../css/filter.css" rel="stylesheet">
+  <link href="../css/footer.css" rel="stylesheet">
+  <link href="../css/forms.css" rel="stylesheet">
+  <link href="../css/hero.css" rel="stylesheet">
+  <link href="../css/menu.css" rel="stylesheet">
+  <link href="../css/nav.css" rel="stylesheet">
+  <link href="../css/profile.css" rel="stylesheet">
+  <link href="../css/rating.css" rel="stylesheet">
+  <link href="../css/stats.css" rel="stylesheet">
+  <link href="../css/tag.css" rel="stylesheet">
+  <link href="../css/trainers.css" rel="stylesheet">
+  <link href="../css/responsive.css" rel="stylesheet">
   <title>Apex Gym</title>
 </head>
 
@@ -30,7 +30,7 @@
     <nav class="site-nav" aria-label="Main navigation">
       <div class="container">
         <a href="index.html" class="nav-logo" aria-label="Apex Gym home">
-          <img src="content/images/logo2_nobg.png" alt="Apex Gym logo">
+          <img src="../content/images/logo2_nobg.png" alt="Apex Gym logo">
         </a>
         <ul class="nav-links">
           <li><a href="php/schedule.php">Classes</a></li>
@@ -38,8 +38,8 @@
           <li><a href="equipment.html">Equipment</a></li>
         </ul>
         <div class="nav-actions">
-          <a href="login.html" class="btn btn-ghost btn-login">Log in</a>
-          <a href="register.html" class="btn btn-primary btn-register">Join now</a>
+          <a href="php/login.php" class="btn btn-ghost btn-login">Log in</a>
+          <a href="php/register.php" class="btn btn-primary btn-register">Join now</a>
         </div>
       </div>
     </nav>
