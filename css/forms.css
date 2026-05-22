@@ -77,27 +77,35 @@ body>main>section>form button:hover {
 
 .toast-notification {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
-    background-color: var(--hiit-bg, #0d2318);
-    color: var(--hiit-text, #3db882);
-    border: 1px solid #1a422b;
-    padding: 1rem 1.5rem;
-    border-radius: var(--small-corner, 8px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    top: 1.25rem;
+    right: 1.5rem;
+    background: #ffffff;
+    color: #111111;
+    border-left: 3px solid #a38754;
+    padding: 0.6rem 1rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.22);
     z-index: 9999;
     font-family: var(--text-font);
-    font-weight: 500;
-    pointer-events: none; 
-    animation: slideInToast 0.5s ease-out forwards, fadeOutToast 0.5s ease-in 3.5s forwards;
+    font-size: 0.875rem;
+    font-weight: 600;
+    min-width: 180px;
+    max-width: 280px;
+    pointer-events: none;
+    animation: slideInToast 0.25s ease-out forwards, fadeOutToast 0.3s ease-in 3.5s forwards;
+}
+
+.toast-notification.toast-error {
+    border-left-color: #c0392b;
+    color: #c0392b;
 }
 
 @keyframes slideInToast {
-    from { transform: translateX(120%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-    }
+    from { transform: translateX(calc(100% + 2rem)); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
+}
 
 @keyframes fadeOutToast {
     from { opacity: 1; }
-    to { opacity: 0; visibility: hidden; }
+    to   { opacity: 0; visibility: hidden; }
 }

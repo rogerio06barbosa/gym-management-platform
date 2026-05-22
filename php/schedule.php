@@ -18,15 +18,15 @@ $where  = [];
 $params = [];
 
 if ($filter_category !== '') {
-    $where[] = 'c.category = :category';
+    $where[]             = 'c.category = :category';
     $params[':category'] = strtoupper($filter_category);
 }
 if ($filter_trainer > 0) {
-    $where[] = 'c.trainer_id = :trainer_id';
+    $where[]               = 'c.trainer_id = :trainer_id';
     $params[':trainer_id'] = $filter_trainer;
 }
 if ($filter_day !== '') {
-    $where[] = 'c.day = :day';
+    $where[]      = 'c.day = :day';
     $params[':day'] = $filter_day;
 }
 if ($filter_time !== '') {
@@ -85,13 +85,13 @@ $cat_map = [
 </head>
 <body>
   <?php render_nav($session, 'schedule'); ?>
+
   <main>
-    <?php foreach ($session->getMessages() as $msg): ?>
-      <div class="alert alert-<?= htmlspecialchars($msg['type']) ?>"><?= htmlspecialchars($msg['text']) ?></div>
-    <?php endforeach; ?>
+    <?php render_toasts($session); ?>
 
     <section class="classes-container">
       <div class="container">
+
         <header class="classes-filter">
           <h2>Classes Schedule</h2>
           <form class="filter-form" method="GET" action="schedule.php">
@@ -104,6 +104,7 @@ $cat_map = [
                   </option>
                 <?php endforeach; ?>
               </select>
+
               <select name="trainer" class="filter-select" onchange="this.form.submit()">
                 <option value="0">All trainers</option>
                 <?php foreach ($trainers as $tr): ?>
@@ -112,18 +113,21 @@ $cat_map = [
                   </option>
                 <?php endforeach; ?>
               </select>
+
               <select name="day" class="filter-select" onchange="this.form.submit()">
                 <option value="">All days</option>
                 <?php foreach (['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] as $d): ?>
                   <option value="<?= $d ?>" <?= $filter_day === $d ? 'selected' : '' ?>><?= $d ?></option>
                 <?php endforeach; ?>
               </select>
+
               <select name="time" class="filter-select" onchange="this.form.submit()">
                 <option value="">Any time</option>
                 <option value="morning"   <?= $filter_time === 'morning'   ? 'selected' : '' ?>>Morning (before 12:00)</option>
                 <option value="afternoon" <?= $filter_time === 'afternoon' ? 'selected' : '' ?>>Afternoon (12:00–18:00)</option>
                 <option value="evening"   <?= $filter_time === 'evening'   ? 'selected' : '' ?>>Evening (after 18:00)</option>
               </select>
+
               <?php if ($filter_category || $filter_trainer || $filter_day || $filter_time): ?>
                 <a href="schedule.php" class="btn btn-ghost btn-sm">Clear filters</a>
               <?php endif; ?>
@@ -143,7 +147,8 @@ $cat_map = [
             $is_enrolled = in_array((int)$class['id'], $enrolled_ids, true);
           ?>
           <article class="class-card <?= $cat_key ?>-card">
-            <img src="<?= htmlspecialchars($class['image_path']) ?>" alt="<?= htmlspecialchars($class['category']) ?> class" loading="lazy">
+            <img src="<?= htmlspecialchars($class['image_path']) ?>"
+                 alt="<?= htmlspecialchars($class['category']) ?> class" loading="lazy">
             <span class="tag tag-<?= $cat_key ?>"><?= htmlspecialchars($class['category']) ?></span>
             <h3 class="class-card__name"><?= htmlspecialchars($class['name']) ?></h3>
             <p class="class-card__meta">
@@ -186,7 +191,8 @@ $cat_map = [
       </div>
     </section>
   </main>
+
   <?php render_footer(); ?>
-  <script>setTimeout(() => document.querySelectorAll('.alert').forEach(el => el.remove()), 4000);</script>
+  <?php render_toasts($session); ?>
 </body>
 </html>

@@ -1,6 +1,8 @@
 <?php
     require_once 'db.php';
     require_once 'session.php';
+    require_once 'nav.php';
+    require_once 'footer.php';
 
     $session = new Session();
 
@@ -57,24 +59,7 @@
     <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-<header>
-    <nav class="site-nav" aria-label="Main navigation">
-        <div class="container">
-        <a href="../index.php" class="nav-logo" aria-label="Apex Gym home">
-            <img src="../content/images/logo2_nobg.png" alt="Apex Gym logo">
-        </a>
-        <ul class="nav-links">
-            <li><a href="schedule.php">Classes</a></li>
-            <li><a href="trainers.php">Trainers</a></li>
-            <li><a href="equipment.php">Equipment</a></li>
-        </ul>
-        <div class="nav-actions">
-            <a href="login.php" class="btn btn-ghost btn-login">Log in</a>
-            <a href="register.php" class="btn btn-primary btn-register">Join now</a>
-        </div>
-        </div>
-    </nav>
-</header>
+<?php render_nav($session, 'equipment'); ?>
 <main>  
     <section class="equipment-container classes-container">
     <div class="container">
@@ -124,17 +109,5 @@
     </div>
     </section>
 </main>
-<footer class="site-footer">
-    <div class="container">
-    <span class="footer-brand">APEX GYM</span>
-    <nav aria-label="Footer navigation">
-    <ul class="footer-links">
-        <li><a href="#">Privacy</a></li>
-        <li><a href="#">Terms</a></li>
-        <li><a href="#">Contact</a></li>
-    </ul>
-    </nav>
-    <span class="footer-copy">© 2026 ApexGym.</span>
-</div>
-</footer>
+<?php render_footer(); ?>
 </body>

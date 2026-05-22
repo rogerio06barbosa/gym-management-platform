@@ -77,14 +77,11 @@ function trainer_color(int $index): string {
 
         <div class="nav-actions">
           <?php if ($session->isLoggedIn()): ?>
-            <span class="nav-username">
-              <?= htmlspecialchars($session->getName() ?? 'Account') ?>
-            </span>
+            <a href="php/profile.php" class="nav-profile-link"><?= htmlspecialchars($session->getName() ?? '') ?></a>
             <?php if ($session->isTrainer()): ?>
               <a href="php/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
             <?php endif; ?>
-            <a href="php/profile.php" class="btn btn-ghost">Profile</a>
-            <a href="php/logout.php" class="btn btn-ghost">Log out</a>
+            <a href="php/logout.php" class="btn btn-ghost btn-sm">Log out</a>
           <?php else: ?>
             <a href="php/login.php" class="btn btn-ghost btn-login">Log in</a>
             <a href="php/register.php" class="btn btn-primary btn-register">Join now</a>

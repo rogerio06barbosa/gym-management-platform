@@ -2,7 +2,7 @@
 require_once __DIR__ . '/../php/db.php';
 
 $trainer_accounts = [
-    ['trainer_name' => 'Gonçalo Azevedo', 'first' => 'Gonçalo',  'last' => 'Azevedo',  'email' => 'goncalo@apexgym.com'],
+    ['trainer_name' => 'Gonçalo Azevedo', 'first' => 'Gonçalo',  'last' => 'Azevedo',  'email' => 'goncaloazzevedo@gmail.com'],
     ['trainer_name' => 'Rogério Barbosa', 'first' => 'Rogério',  'last' => 'Barbosa',  'email' => 'rogerio@apexgym.com'],
     ['trainer_name' => 'João Mucha',      'first' => 'João',     'last' => 'Mucha',    'email' => 'joao@apexgym.com'],
     ['trainer_name' => 'JCL',             'first' => 'JCL',      'last' => '',         'email' => 'jcl@apexgym.com'],

@@ -1,0 +1,11 @@
+ALTER TABLE User ADD COLUMN photo_path TEXT;
+
+CREATE TABLE IF NOT EXISTS reviews (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES User(UserId),
+    class_id INTEGER NOT NULL REFERENCES classes(id),
+    rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+    comment TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, class_id)
+);

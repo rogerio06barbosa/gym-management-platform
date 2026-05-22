@@ -14,21 +14,16 @@ function render_nav(Session $session, string $active = ''): void {
       </a>
       <ul class="nav-links">
         <?php foreach ($links as $key => $link): ?>
-          <li>
-            <a href="<?= $link['href'] ?>" <?= $active === $key ? 'aria-current="page"' : '' ?>>
-              <?= $link['label'] ?>
-            </a>
-          </li>
+          <li><a href="<?= $link['href'] ?>" <?= $active === $key ? 'aria-current="page"' : '' ?>><?= $link['label'] ?></a></li>
         <?php endforeach; ?>
       </ul>
       <div class="nav-actions">
         <?php if ($session->isLoggedIn()): ?>
-          <span class="nav-username"><?= htmlspecialchars($session->getName() ?? '') ?></span>
+          <a href="profile.php" class="nav-profile-link"><?= htmlspecialchars($session->getName() ?? '') ?></a>
           <?php if ($session->isTrainer()): ?>
             <a href="trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
           <?php endif; ?>
-          <a href="profile.php" class="btn btn-ghost">Profile</a>
-          <a href="logout.php" class="btn btn-ghost">Log out</a>
+          <a href="logout.php" class="btn btn-ghost btn-sm">Log out</a>
         <?php else: ?>
           <a href="login.php" class="btn btn-ghost btn-login">Log in</a>
           <a href="register.php" class="btn btn-primary btn-register">Join now</a>
