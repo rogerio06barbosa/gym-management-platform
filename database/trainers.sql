@@ -6,7 +6,8 @@ CREATE TABLE trainers (
   specialization TEXT,                -- Ex: "HIIT · Strength"
   rating         REAL DEFAULT 5.0,    -- Ex: 4.9
   bio            TEXT,                -- Short trainer description
-  image_path     TEXT                 -- Ex: "content/images/trainer1.jpg"
+  image_path     TEXT,                -- Ex: "content/images/trainer1.jpg"
+  user_id        INTEGER REFERENCES User(UserId)
 );
 
 INSERT INTO trainers (name, specialization, rating, bio) VALUES

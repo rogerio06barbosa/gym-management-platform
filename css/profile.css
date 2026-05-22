@@ -32,3 +32,144 @@
   background: #281220;
   color: #c96090;
 }
+
+/* User Account Profile Styling */
+#profile {
+  padding: 5rem 0;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+
+#profile .container {
+  max-width: 600px;
+  width: 100%;
+}
+
+#profile h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  letter-spacing: -0.5px;
+}
+
+.profile-card {
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--medium-corner);
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #a38754 0%, #7c6235 100%);
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 20px rgba(163, 135, 84, 0.15);
+}
+
+.profile-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.profile-name h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.profile-username {
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+  font-family: var(--mono-font);
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.profile-info__group h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #a38754; /* Gold theme */
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+
+.profile-info__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-info__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: var(--hover-bg);
+  border-radius: var(--small-corner);
+  border: 0.5px solid var(--border);
+}
+
+.profile-info__item dt {
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+  margin: 0;
+}
+
+.profile-info__item dd {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--main-text);
+  margin: 0;
+}
+
+@media (max-width: 576px) {
+  #profile {
+    padding: 3rem 0;
+  }
+  
+  .profile-card {
+    padding: 1.5rem;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .profile-info__item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+

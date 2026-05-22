@@ -27,6 +27,7 @@ function render_nav(Session $session, string $active = ''): void {
           <?php if ($session->isTrainer()): ?>
             <a href="trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
           <?php endif; ?>
+          <a href="profile.php" class="btn btn-ghost">Profile</a>
           <a href="logout.php" class="btn btn-ghost">Log out</a>
         <?php else: ?>
           <a href="login.php" class="btn btn-ghost btn-login">Log in</a>
