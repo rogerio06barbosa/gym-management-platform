@@ -51,7 +51,11 @@
 
           <div class="profile-header">
             <div class="profile-avatar">
-              <?php echo htmlspecialchars(strtoupper(substr($user->firstName, 0, 1) . substr($user->lastName, 0, 1))); ?>
+              <?php if ($user->photo): ?>
+                <img src="../<?= htmlspecialchars($user->photo) ?>" alt="Profile Photo">
+              <?php else: ?>
+                <?php echo htmlspecialchars(strtoupper(substr($user->firstName, 0, 1) . substr($user->lastName, 0, 1))); ?>
+              <?php endif; ?>
             </div>
             <div class="profile-name">
               <h2><?php echo htmlspecialchars($user->name()); ?></h2>

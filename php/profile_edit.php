@@ -65,14 +65,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // Photo upload and removal logic
+    $photoPath = $user->photo;
+
+    // Check if user requested photo removal
+    $removePhoto = isset($_POST['remove_photo']) && $_POST['remove_photo'] === '1';
+    if ($removePhoto) {
+        if ($user->photo && file_exists(__DIR__ . '/../' . $user->photo)) {
+            unlink(__DIR__ . '/../' . $user->photo);
+        }
+        $photoPath = null;
+    }
+
+    // Handle new photo upload
+    if (isset($_FILES['profile_photo']) && $_FILES['profile_photo']['error'] === UPLOAD_ERR_OK) {
+        $file = $_FILES['profile_photo'];
+        $fileSize = $file['size'];
+        $tmpPath = $file['tmp_name'];
+
+        if ($fileSize > 2 * 1024 * 1024) {
+            $errors[] = "Profile photo must be less than 2MB.";
+        } else {
+            $allowedExts = ['jpg', 'jpeg', 'png', 'gif'];
+            $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+
+            $finfo = finfo_open(FILEINFO_MIME_TYPE);
+            $mimeType = finfo_file($finfo, $tmpPath);
+            finfo_close($finfo);
+
+            $allowedMimes = ['image/jpeg', 'image/png', 'image/gif'];
+
+            if (!in_array($ext, $allowedExts) || !in_array($mimeType, $allowedMimes)) {
+                $errors[] = "Invalid image format. Allowed formats: JPG, PNG, GIF.";
+            } else {
+                $targetDir = __DIR__ . '/../content/images/profiles/';
+                if (!file_exists($targetDir)) {
+                    mkdir($targetDir, 0777, true);
+                }
+
+                // Delete old custom photo
+                if ($user->photo && file_exists(__DIR__ . '/../' . $user->photo)) {
+                    unlink(__DIR__ . '/../' . $user->photo);
+                }
+
+                $newFileName = 'profile_user_' . $user->id . '_' . time() . '.' . $ext;
+                $destination = $targetDir . $newFileName;
+
+                if (move_uploaded_file($tmpPath, $destination)) {
+                    $photoPath = 'content/images/profiles/' . $newFileName;
+                } else {
+                    $errors[] = "Failed to save uploaded photo.";
+                }
+            }
+        }
+    }
+
     if (empty($errors)) {
         // Update user properties
         $user->firstName = $firstName;
         $user->lastName = $lastName;
         $user->email = $email;
         $user->username = $username;
+        $user->photo = $photoPath;
 
-        // Save base details
+        // Save base details and photo
         $user->save($db);
 
         // Update password if changed
@@ -134,8 +190,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <div class="profile-preview">
-          <div class="profile-avatar">
-            <?php echo htmlspecialchars(strtoupper(substr($user->firstName, 0, 1) . substr($user->lastName, 0, 1))); ?>
+          <div class="profile-avatar" id="avatar-container">
+            <?php if ($user->photo): ?>
+              <img id="avatar-img" src="../<?= htmlspecialchars($user->photo) ?>" alt="Profile Photo">
+            <?php else: ?>
+              <span id="avatar-initials"><?php echo htmlspecialchars(strtoupper(substr($user->firstName, 0, 1) . substr($user->lastName, 0, 1))); ?></span>
+            <?php endif; ?>
           </div>
           <div class="profile-preview-info">
             <h2 id="preview-fullname"><?= htmlspecialchars($user->name()) ?></h2>
@@ -143,8 +203,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           </div>
         </div>
 
-        <form class="trainer-edit-form" method="POST" action="profile_edit.php">
+        <form class="trainer-edit-form" method="POST" action="profile_edit.php" enctype="multipart/form-data">
           <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
+          <input type="hidden" name="remove_photo" id="remove_photo" value="0">
+
+          <div class="form-field">
+            <label for="profile_photo">Profile Photo</label>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+              <input type="file" id="profile_photo" name="profile_photo" accept="image/*"
+                     style="background: transparent; border: none; padding: 0.25rem 0; width: auto;"
+                     onchange="previewImage(this)">
+              <button type="button" id="btn-remove-photo" class="btn btn-cancel" 
+                      style="display: <?= $user->photo ? 'inline-block' : 'none' ?>; padding: 0.5rem 1rem; font-size: 0.875rem;"
+                      onclick="removeUploadedPhoto()">
+                Remove Photo
+              </button>
+            </div>
+            <span class="field-hint">Maximum size: 2MB. Formats: JPG, PNG, GIF.</span>
+          </div>
 
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
             <div class="form-field">
@@ -209,6 +285,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       const first = document.getElementById('firstname').value.trim();
       const last = document.getElementById('lastname').value.trim();
       document.getElementById('preview-fullname').textContent = first + ' ' + last;
+    }
+
+    function previewImage(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const container = document.getElementById('avatar-container');
+          container.innerHTML = `<img id="avatar-img" src="${e.target.result}" alt="Profile Photo">`;
+          document.getElementById('btn-remove-photo').style.display = 'inline-block';
+          document.getElementById('remove_photo').value = '0';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function removeUploadedPhoto() {
+      const container = document.getElementById('avatar-container');
+      const first = document.getElementById('firstname').value.trim() || 'A';
+      const last = document.getElementById('lastname').value.trim() || 'B';
+      const initials = (first.charAt(0) + last.charAt(0)).toUpperCase();
+      
+      container.innerHTML = `<span id="avatar-initials">${initials}</span>`;
+      document.getElementById('profile_photo').value = '';
+      document.getElementById('btn-remove-photo').style.display = 'none';
+      document.getElementById('remove_photo').value = '1';
     }
   </script>
 </body>

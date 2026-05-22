@@ -6,5 +6,6 @@ CREATE TABLE User (
     LastName TEXT NOT NULL,
     Email TEXT NOT NULL UNIQUE,
     Password TEXT NOT NULL,
-    Username TEXT
+    Username TEXT,
+    Photo TEXT
 );

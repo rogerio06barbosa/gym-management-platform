@@ -7,14 +7,16 @@
     public string $lastName;
     public string $email;
     public ?string $username;
+    public ?string $photo;
 
-    public function __construct(int $id, string $firstName, string $lastName, string $email, ?string $username)
+    public function __construct(int $id, string $firstName, string $lastName, string $email, ?string $username, ?string $photo = null)
     {
       $this->id = $id;
       $this->firstName = $firstName;
       $this->lastName = $lastName;
       $this->email = $email;
       $this->username = $username;
+      $this->photo = $photo;
     }
 
     public function name(): string {
@@ -23,11 +25,11 @@
 
     public function save(PDO $db): void {
       $stmt = $db->prepare('
-        UPDATE User SET FirstName = ?, LastName = ?, Email = ?, Username = ?
+        UPDATE User SET FirstName = ?, LastName = ?, Email = ?, Username = ?, Photo = ?
         WHERE UserId = ?
       ');
 
-      $stmt->execute([$this->firstName, $this->lastName, $this->email, $this->username, $this->id]);
+      $stmt->execute([$this->firstName, $this->lastName, $this->email, $this->username, $this->photo, $this->id]);
     }
 
     public function changePassword(PDO $db, string $newPassword): void {
@@ -57,7 +59,7 @@
     
     public static function getUserWithPassword(PDO $db, string $email, string $password) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, FirstName, LastName, Username, Email, Password
+        SELECT UserId, FirstName, LastName, Username, Email, Password, Photo
         FROM User 
         WHERE lower(Email) = ?
       ');
@@ -71,7 +73,8 @@
           $userData['FirstName'],
           $userData['LastName'],
           $userData['Email'],
-          $userData['Username'] ?? null
+          $userData['Username'] ?? null,
+          $userData['Photo'] ?? null
         );
       } 
       
@@ -80,7 +83,7 @@
 
     public static function getUser(PDO $db, int $id) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, FirstName, LastName, Email, Username
+        SELECT UserId, FirstName, LastName, Email, Username, Photo
         FROM User 
         WHERE UserId = ?
       ');
@@ -95,7 +98,8 @@
           $userData['FirstName'],
           $userData['LastName'],
           $userData['Email'],
-          $userData['Username'] ?? null
+          $userData['Username'] ?? null,
+          $userData['Photo'] ?? null
         );
       }
 
