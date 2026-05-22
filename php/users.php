@@ -23,11 +23,36 @@
 
     public function save(PDO $db): void {
       $stmt = $db->prepare('
-        UPDATE User SET FirstName = ?, LastName = ?
+        UPDATE User SET FirstName = ?, LastName = ?, Email = ?, Username = ?
         WHERE UserId = ?
       ');
 
-      $stmt->execute([$this->firstName, $this->lastName, $this->id]);
+      $stmt->execute([$this->firstName, $this->lastName, $this->email, $this->username, $this->id]);
+    }
+
+    public function changePassword(PDO $db, string $newPassword): void {
+      $hashedPassword = password_hash($newPassword, PASSWORD_DEFAULT);
+      $stmt = $db->prepare('
+        UPDATE User SET Password = ?
+        WHERE UserId = ?
+      ');
+      $stmt->execute([$hashedPassword, $this->id]);
+    }
+
+    public static function emailExistsForOther(PDO $db, string $email, int $currentUserId): bool {
+      $stmt = $db->prepare('
+        SELECT UserId FROM User WHERE lower(Email) = ? AND UserId <> ?
+      ');
+      $stmt->execute([strtolower($email), $currentUserId]);
+      return $stmt->fetch() !== false;
+    }
+
+    public static function usernameExistsForOther(PDO $db, string $username, int $currentUserId): bool {
+      $stmt = $db->prepare('
+        SELECT UserId FROM User WHERE lower(Username) = ? AND UserId <> ?
+      ');
+      $stmt->execute([strtolower($username), $currentUserId]);
+      return $stmt->fetch() !== false;
     }
     
     public static function getUserWithPassword(PDO $db, string $email, string $password) : ?User {

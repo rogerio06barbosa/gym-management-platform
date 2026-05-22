@@ -173,3 +173,39 @@
   }
 }
 
+/* Profile Edit Page Preview Styling */
+.profile-preview {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--card-bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--medium-corner);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.profile-preview .profile-avatar {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.profile-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.profile-preview-info h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--main-text);
+}
+
+.profile-preview-info span {
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+  font-family: var(--mono-font);
+}
+

@@ -77,8 +77,16 @@
                   <dt>Username</dt>
                   <dd><?php echo !empty($user->username) ? htmlspecialchars($user->username) : '—'; ?></dd>
                 </div>
+                <div class="profile-info__item">
+                  <dt>E-mail</dt>
+                  <dd><?php echo htmlspecialchars($user->email); ?></dd>
+                </div>
               </dl>
             </div>
+          </div>
+
+          <div class="profile-actions" style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+            <a href="profile_edit.php" class="btn btn-primary" style="padding: 0.75rem 1.5rem; font-weight: 600; text-align: center;">Edit Profile</a>
           </div>
 
         </div>
