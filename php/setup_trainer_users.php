@@ -34,8 +34,8 @@ foreach ($trainer_accounts as $ta) {
         echo "User account already exists ({$ta['email']}), linking...\n";
     } else {
         $ins = $db->prepare("
-            INSERT INTO User (FirstName, LastName, Address, City, State, Country, PostalCode, Phone, Email, Password)
-            VALUES (:first, :last, '', '', '', '', '', '', :email, :password)
+            INSERT INTO User (FirstName, LastName, Email, Password)
+            VALUES (:first, :last, :email, :password)
         ");
         $ins->execute([
             ':first'    => $ta['first'],

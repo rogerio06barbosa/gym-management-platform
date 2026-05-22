@@ -83,6 +83,7 @@ function trainer_color(int $index): string {
             <?php if ($session->isTrainer()): ?>
               <a href="php/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
             <?php endif; ?>
+            <a href="php/profile.php" class="btn btn-ghost">Profile</a>
             <a href="php/logout.php" class="btn btn-ghost">Log out</a>
           <?php else: ?>
             <a href="php/login.php" class="btn btn-ghost btn-login">Log in</a>

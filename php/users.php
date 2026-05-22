@@ -5,26 +5,16 @@
     public int $id;
     public string $firstName;
     public string $lastName;
-    public string $address;
-    public string $city;
-    public string $state;
-    public string $country;
-    public string $postalcode;
-    public string $phone;
     public string $email;
+    public ?string $username;
 
-    public function __construct(int $id, string $firstName, string $lastName, ?string $address, ?string $city, ?string $state, ?string $country, ?string $postalcode, ?string $phone, string $email)
+    public function __construct(int $id, string $firstName, string $lastName, string $email, ?string $username)
     {
       $this->id = $id;
       $this->firstName = $firstName;
       $this->lastName = $lastName;
-      $this->address = $address ?? '';
-      $this->city = $city ?? '';
-      $this->state = $state ?? '';
-      $this->country = $country ?? '';
-      $this->postalcode = $postalcode ?? '';
-      $this->phone = $phone ?? '';
       $this->email = $email;
+      $this->username = $username;
     }
 
     public function name(): string {
@@ -42,7 +32,7 @@
     
     public static function getUserWithPassword(PDO $db, string $email, string $password) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, FirstName, LastName, Address, City, State, Country, PostalCode, Phone, Email, Password
+        SELECT UserId, FirstName, LastName, Username, Email, Password
         FROM User 
         WHERE lower(Email) = ?
       ');
@@ -55,13 +45,8 @@
           (int)$userData['UserId'],
           $userData['FirstName'],
           $userData['LastName'],
-          $userData['Address'],
-          $userData['City'],
-          $userData['State'],
-          $userData['Country'],
-          $userData['PostalCode'],
-          $userData['Phone'],
-          $userData['Email']
+          $userData['Email'],
+          $userData['Username'] ?? null
         );
       } 
       
@@ -70,7 +55,7 @@
 
     public static function getUser(PDO $db, int $id) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, FirstName, LastName, Address, City, State, Country, PostalCode, Phone, Email
+        SELECT UserId, FirstName, LastName, Email, Username
         FROM User 
         WHERE UserId = ?
       ');
@@ -84,13 +69,8 @@
           (int)$userData['UserId'],
           $userData['FirstName'],
           $userData['LastName'],
-          $userData['Address'],
-          $userData['City'],
-          $userData['State'],
-          $userData['Country'],
-          $userData['PostalCode'],
-          $userData['Phone'],
-          $userData['Email']
+          $userData['Email'],
+          $userData['Username'] ?? null
         );
       }
 
@@ -101,22 +81,17 @@
       $hashedPassword = password_hash($rawPassword, PASSWORD_DEFAULT);
   
       $stmt = $db->prepare('
-          INSERT INTO User (FirstName, LastName, Address, City, State, Country, PostalCode, Phone, Email, Password)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          INSERT INTO User (FirstName, LastName, Username, Email, Password)
+          VALUES (?, ?, ?, ?, ?)
       ');
   
       try {
           return $stmt->execute([
               $userData['firstName'],
               $userData['lastName'],
-              $userData['address'],
-              $userData['city'],
-              $userData['state'],
-              $userData['country'],
-              $userData['postalcode'],
-              $userData['phone'],
+              $userData['username'] ?? null,
               $userData['email'],
-              $hashedPassword 
+              $hashedPassword
           ]);
       } catch (PDOException $e) {
           return false; 

@@ -10,39 +10,40 @@ $session = new Session();
 $error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email    = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
+  $email = trim($_POST['email'] ?? '');
+  $password = $_POST['password'] ?? '';
 
-    if (empty($email) || empty($password)) {
-        $error = "Please fill in all the fields.";
+  if (empty($email) || empty($password)) {
+    $error = "Please fill in all the fields.";
+  } else {
+    $user = User::getUserWithPassword($db, $email, $password);
+    if ($user !== null) {
+      $session->setId($user->id);
+      $session->setName($user->name());
+
+      $stmt = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
+      $stmt->execute([':uid' => $user->id]);
+      $trainer = $stmt->fetch();
+
+      if ($trainer) {
+        $session->setRole('trainer');
+        $session->setTrainerId((int) $trainer['id']);
+      } else {
+        $session->setRole('member');
+      }
+
+      $session->addMessage('success', 'Welcome back, ' . htmlspecialchars($user->firstName) . '!');
+      header('Location: ../index.php');
+      exit;
     } else {
-        $user = User::getUserWithPassword($db, $email, $password);
-        if ($user !== null) {
-            $session->setId($user->id);
-            $session->setName($user->name());
-
-            $stmt = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
-            $stmt->execute([':uid' => $user->id]);
-            $trainer = $stmt->fetch();
-
-            if ($trainer) {
-                $session->setRole('trainer');
-                $session->setTrainerId((int)$trainer['id']);
-            } else {
-                $session->setRole('member');
-            }
-
-            $session->addMessage('success', 'Welcome back, ' . htmlspecialchars($user->firstName) . '!');
-            header('Location: ../index.php');
-            exit;
-        } else {
-            $error = "Invalid e-mail or password.";
-        }
+      $error = "Invalid e-mail or password.";
     }
+  }
 }
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
 </head>
+
 <body>
   <?php render_nav($session); ?>
   <main>
@@ -64,7 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if (!empty($error)): ?>
           <div class="error-msg"><?= htmlspecialchars($error) ?></div>
         <?php endif; ?>
-        <label>E-mail <input type="email" name="email" required value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>"></label>
+        <label>E-mail <input type="email" name="email" required
+            value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>"></label>
         <label>Password <input type="password" name="password" required></label>
         <button type="submit">Log in</button>
       </form>
@@ -73,4 +76,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php render_footer(); ?>
   <?php render_toasts($session); ?>
 </body>
+
 </html>
