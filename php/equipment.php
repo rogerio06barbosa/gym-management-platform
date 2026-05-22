@@ -76,24 +76,28 @@
     </nav>
 </header>
 <main>  
-    <section class="equipment-container">
+    <section class="equipment-container classes-container">
     <div class="container">
-      
       <header class="classes-filter">
         <h2>Live Equipment Availability</h2>
         <p>Check if your favorite machines are free before heading to the main training area.</p>
         
-        <form method="GET" action="equipment.php" class="filter-form">
-          <div class="filter-group">
-            <select name="status" onchange="this.form.submit()">
+        <form class="filter-form" method="GET" action="equipment.php">
+          <div class="filter-selects">
+            <select name="status" class="filter-select" onchange="this.form.submit()">
               <option value="all">All Equipment</option>
               <option value="available" <?= $status_filter === 'available' ? 'selected' : '' ?>>Available</option>
               <option value="unavailable" <?= $status_filter === 'unavailable' ? 'selected' : '' ?>>Unavailable</option>
             </select>
-            <a href="equipment.php" class="btn filter-btn">Clear</a>
+            
+            <?php if ($status_filter !== 'all'): ?>
+              <a href="equipment.php" class="btn btn-ghost btn-sm">Clear filters</a>
+            <?php endif; ?>
           </div>
         </form>
       </header>
+
+      <p class="classes-count"><?= count($equipment_list) ?> machine<?= count($equipment_list) !== 1 ? 's' : '' ?> found</p>
 
       <?php if (empty($equipment_list)): ?>
           <p>No equipment found.</p>
