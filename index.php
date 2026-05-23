@@ -62,9 +62,10 @@ function trainer_color(int $index): string {
   <link href="css/tag.css" rel="stylesheet">
   <link href="css/trainers.css" rel="stylesheet">
   <link href="css/responsive.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
-  <?php render_nav($session, ''); ?>
+  <?php render_nav($session, '', ''); ?>
 
   <main>
     <section class="hero" aria-labelledby="hero-heading">
@@ -174,7 +175,7 @@ function trainer_color(int $index): string {
     </section>
   </main>
   
-  <?php render_footer(''); ?>
+  <?php render_footer(); ?>
 
   <?php if (!empty($session->getMessages())): ?>
     <div id="toast-container">

@@ -61,6 +61,7 @@ $cat_map = [
   <link href="../css/tag.css" rel="stylesheet">
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'trainers', '../'); ?>

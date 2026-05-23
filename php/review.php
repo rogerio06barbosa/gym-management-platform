@@ -78,6 +78,7 @@ $selected_rating = (int)($_POST['rating'] ?? ($existing['rating'] ?? 0));
   <link href="../css/tag.css" rel="stylesheet">
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'review', '../'); ?>

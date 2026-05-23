@@ -70,6 +70,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
   <script src="../js/password.js" defer></script>
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'register', '../'); ?>

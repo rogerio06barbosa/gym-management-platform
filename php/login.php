@@ -2,50 +2,58 @@
 require_once 'db.php';
 require_once 'users.php';
 require_once 'session.php';
+require_once 'security.php';
 require_once 'nav.php';
 require_once 'footer.php';
 require_once 'toasts.php';
 
 $session = new Session();
-$error = '';
+$error   = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  $email = trim($_POST['email'] ?? '');
-  $password = $_POST['password'] ?? '';
+    $ip       = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+    $email    = sanitize_email($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
 
-  if (empty($email) || empty($password)) {
-    $error = "Please fill in all the fields.";
-  } else {
-    $user = User::getUserWithPassword($db, $email, $password);
-    if ($user !== null) {
-      $session->setId($user->id);
-      $session->setName($user->name());
-
-      $session->setPhoto($user->photo);
-
-      $stmt = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
-      $stmt->execute([':uid' => $user->id]);
-      $trainer = $stmt->fetch();
-
-      if ($trainer) {
-        $session->setRole('trainer');
-        $session->setTrainerId((int) $trainer['id']);
-      } else {
-        $session->setRole('member');
-      }
-
-      $session->addMessage('success', 'Welcome back, ' . htmlspecialchars($user->firstName) . '!');
-      header('Location: ../index.php');
-      exit;
+    if (empty($email) || empty($password)) {
+        $error = "Please fill in all the fields.";
+    } elseif (!validate_email($email)) {
+        $error = "Invalid email format.";
+    } elseif (!check_rate_limit($db, $ip)) {
+        $error = "Too many login attempts. Please wait 5 minutes and try again.";
     } else {
-      $error = "Invalid e-mail or password.";
+        record_login_attempt($db, $ip);
+        $user = User::getUserWithPassword($db, $email, $password);
+
+        if ($user !== null) {
+            session_regenerate_id(true);
+
+            $session->setId($user->id);
+            $session->setName($user->name());
+            $session->setPhoto($user->photo);
+
+            $stmt = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
+            $stmt->execute([':uid' => $user->id]);
+            $trainer = $stmt->fetch();
+
+            if ($trainer) {
+                $session->setRole('trainer');
+                $session->setTrainerId((int)$trainer['id']);
+            } else {
+                $session->setRole('member');
+            }
+
+            $session->addMessage('success', 'Welcome back, ' . e($user->firstName) . '!');
+            header('Location: ../index.php');
+            exit;
+        } else {
+            $error = "Invalid e-mail or password.";
+        }
     }
-  }
 }
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,21 +66,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
   <script src="../js/password.js" defer></script>
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
-
 <body>
   <?php render_nav($session, 'login', '../'); ?>
   <main>
     <section id="login">
-      <form action="login.php" method="POST">
+      <form action="login.php" method="POST" novalidate>
         <h1>Log in</h1>
         <?php if (!empty($error)): ?>
-          <div class="error-msg"><?= htmlspecialchars($error) ?></div>
+          <div class="error-msg"><?= e($error) ?></div>
         <?php endif; ?>
-        <label>E-mail <input type="email" name="email" required
-            value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>"></label>
+        <label>E-mail
+          <input type="email" name="email" required autocomplete="email"
+                 value="<?= isset($_POST['email']) ? e(sanitize_email($_POST['email'])) : '' ?>">
+        </label>
         <div class="password-input-wrapper">
-        <label>Password <input type="password" id="password" name="password" required></label>
+          <label>Password
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+          </label>
           <button type="button" class="btn-toggle-password" onclick="togglePasswordVisibility('password', this)" aria-label="Show password">
             <img src="../content/images/show_password.png" alt="Show" class="eye-icon">
           </button>
@@ -84,5 +96,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php render_footer('../'); ?>
   <?php render_toasts($session); ?>
 </body>
-
 </html>

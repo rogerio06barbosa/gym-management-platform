@@ -220,3 +220,25 @@
     border-radius: 50%; 
     display: inline-block; 
 }
+.waitlist-info {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.waitlist-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #c98a1a;
+    background: #271c08;
+    border-radius: var(--circle-corner);
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+}
+
+.waitlist-count {
+    font-size: 0.7rem;
+    color: var(--secondary-text);
+    white-space: nowrap;
+}

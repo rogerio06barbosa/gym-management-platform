@@ -33,6 +33,7 @@ function stars(float $r): string {
   <link href="../css/nav.css" rel="stylesheet">
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'trainers', '../'); ?>

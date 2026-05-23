@@ -96,6 +96,7 @@ function initials(string $name): string {
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
   <link href="../css/trainer_dashboard.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'trainer-edit', '../'); ?>
@@ -156,7 +157,11 @@ function initials(string $name): string {
             <span class="field-hint">One per line</span>
           </div>
 
-          
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold">Save changes</button>
+            <a href="trainer.php?id=<?= $trainer_id ?>" class="btn btn-ghost btn-sm" target="_blank">Preview public profile ↗</a>
+          </div>
+
         </form>
 
       </div>
