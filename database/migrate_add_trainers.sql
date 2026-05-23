@@ -1,5 +1,4 @@
-
-ALTER TABLE classes ADD COLUMN trainer_id INTEGER REFERENCES trainers(id);
+ALTER TABLE classes ADD COLUMN trainer_id INTEGER DEFAULT NULL;
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_classes_name_day ON classes(name, day);
 

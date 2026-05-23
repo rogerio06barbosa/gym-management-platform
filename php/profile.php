@@ -74,13 +74,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     imagecopyresampled($out, $src, 0, 0, $cx, $cy, 300, 300, $size, $size);
                     imagejpeg($out, $dir . $file, 85);
                     imagedestroy($src); imagedestroy($out);
-                    User::updatePhoto($db, $session->getId(), '../content/uploads/avatars/' . $file);
+                    User::updatePhoto($db, $session->getId(), 'content/uploads/avatars/' . $file);
                     $session->addMessage('success', 'Photo updated.');
                     header('Location: profile.php'); exit;
                 }
             }
         } elseif (isset($_FILES['photo']) && $_FILES['photo']['error'] === UPLOAD_ERR_INI_SIZE) {
-            $errors[] = "File too large. Max size is 10MB. Make sure php/. user.ini exists.";
+            $errors[] = "File too large. Max size is 10MB. Make sure php.ini exists.";
         } elseif (isset($_FILES['photo']) && $_FILES['photo']['error'] !== UPLOAD_ERR_NO_FILE) {
             $errors[] = "Upload error. Please try again.";
         }
@@ -120,7 +120,7 @@ $cat_map = ['YOGA'=>'yoga','HIIT'=>'hiit','SPINNING'=>'spinning','PILATES'=>'pil
   <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-  <?php render_nav($session); ?>
+  <?php render_nav($session, 'profile', '../'); ?>
   <main>
     <div class="profile-page">
 
@@ -130,110 +130,93 @@ $cat_map = ['YOGA'=>'yoga','HIIT'=>'hiit','SPINNING'=>'spinning','PILATES'=>'pil
 
       <?php if ($user): ?>
 
-      <!-- Left column: avatar + quick info -->
       <aside class="profile-sidebar">
         <div class="profile-avatar-wrap">
-          <?php if (!empty($user->photo_path)): ?>
-            <img src="<?= htmlspecialchars($user->photo_path) ?>" alt="Profile photo" class="profile-avatar-img">
-          <?php else: ?>
-            <div class="profile-avatar"><?= htmlspecialchars($user->initials()) ?></div>
-          <?php endif; ?>
+          <div class="profile-avatar">
+            <?php if ($user->photo): ?>
+              <img src="../<?= htmlspecialchars($user->photo) ?>" alt="Profile Photo" class="profile-avatar-img">
+            <?php else: ?>
+              <?php echo htmlspecialchars(strtoupper(substr($user->firstName, 0, 1) . substr($user->lastName, 0, 1))); ?>
+            <?php endif; ?>
+          </div>
         </div>
-
-        <form action="profile.php" method="POST" enctype="multipart/form-data" class="photo-form">
-          <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
-          <input type="hidden" name="action" value="photo">
-          <label class="btn btn-ghost btn-sm photo-label">
-            📷 Change photo
-            <input type="file" name="photo" accept="image/*" onchange="this.form.submit()" class="sr-only">
-          </label>
-        </form>
 
         <div class="profile-sidebar__info">
-          <h2><?= htmlspecialchars($user->name()) ?></h2>
+          <h2><?php echo htmlspecialchars($user->name()); ?></h2>
           <?php if (!empty($user->username)): ?>
-            <span class="profile-username">@<?= htmlspecialchars($user->username) ?></span>
+            <span class="profile-username">@<?php echo htmlspecialchars($user->username); ?></span>
           <?php endif; ?>
-          <span class="profile-role"><?= $session->isTrainer() ? '⚡ Trainer' : '🏋️ Member' ?></span>
-          <span class="profile-email"><?= htmlspecialchars($user->email) ?></span>
+          <span class="profile-email"><?php echo htmlspecialchars($user->email); ?></span>
+          
+          <span class="profile-role" style="margin-top: 0.5rem;">
+            <?php 
+              if (method_exists($session, 'isAdmin') && $session->isAdmin()) {
+                  echo '🛡️ Admin';
+              } elseif (method_exists($session, 'isTrainer') && $session->isTrainer()) {
+                  echo '⚡ Trainer';
+              } else {
+                  echo '🏋️ Member';
+              }
+            ?>
+          </span>
         </div>
 
-        <?php if ($session->isTrainer()): ?>
-          <a href="trainer_dashboard.php" class="btn btn-gold btn-sm" style="width:100%;text-align:center;margin-top:0.5rem;">
-            Go to Dashboard
-          </a>
-        <?php endif; ?>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; margin-top: 1rem;">
+          <a href="profile_edit.php" class="btn btn-primary" style="text-align: center;">Edit Profile</a>
+          <?php if (method_exists($session, 'isTrainer') && $session->isTrainer()): ?>
+            <a href="trainer_dashboard.php" class="btn btn-gold" style="text-align: center; margin-top: 5px;">Go to Dashboard</a>
+          <?php endif; ?>
+        </div>
       </aside>
 
-      <!-- Right column: forms + classes -->
       <div class="profile-main">
-
+        
         <div class="profile-card">
           <h3 class="profile-card__title">Personal Information</h3>
-          <form action="profile.php" method="POST">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
-            <input type="hidden" name="action" value="profile">
-            <div class="profile-fields">
-              <div class="form-field">
-                <label for="firstname">First name</label>
-                <input type="text" id="firstname" name="firstname" required value="<?= htmlspecialchars($user->firstName) ?>">
-              </div>
-              <div class="form-field">
-                <label for="lastname">Last name</label>
-                <input type="text" id="lastname" name="lastname" required value="<?= htmlspecialchars($user->lastName) ?>">
-              </div>
-              <div class="form-field">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" value="<?= htmlspecialchars($user->username ?? '') ?>">
-              </div>
-              <div class="form-field">
-                <label>Email</label>
-                <input type="email" value="<?= htmlspecialchars($user->email) ?>" disabled>
+          <div class="profile-fields">
+            <div class="form-field">
+              <label>First Name</label>
+              <div style="padding: 0.5rem 0.75rem; background: var(--hover-bg); border-radius: var(--small-corner); color: var(--main-text); border: 0.5px solid var(--strong-border); font-size: 0.9375rem;">
+                <?php echo htmlspecialchars($user->firstName); ?>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Save changes</button>
-          </form>
-        </div>
-
-        <div class="profile-card">
-          <h3 class="profile-card__title">Change Password</h3>
-          <form action="profile.php" method="POST">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
-            <input type="hidden" name="action" value="password">
-            <div class="profile-fields">
-              <div class="form-field">
-                <label for="current_password">Current password</label>
-                <input type="password" id="current_password" name="current_password" required>
-              </div>
-              <div class="form-field">
-                <label for="new_password">New password</label>
-                <input type="password" id="new_password" name="new_password" required minlength="6">
-              </div>
-              <div class="form-field form-field--full">
-                <label for="confirm_password">Confirm new password</label>
-                <input type="password" id="confirm_password" name="confirm_password" required minlength="6">
+            <div class="form-field">
+              <label>Last Name</label>
+              <div style="padding: 0.5rem 0.75rem; background: var(--hover-bg); border-radius: var(--small-corner); color: var(--main-text); border: 0.5px solid var(--strong-border); font-size: 0.9375rem;">
+                <?php echo htmlspecialchars($user->lastName); ?>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary">Change password</button>
-          </form>
+            <div class="form-field">
+              <label>Username</label>
+              <div style="padding: 0.5rem 0.75rem; background: var(--hover-bg); border-radius: var(--small-corner); color: var(--main-text); border: 0.5px solid var(--strong-border); font-size: 0.9375rem;">
+                <?php echo !empty($user->username) ? htmlspecialchars($user->username) : '—'; ?>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>E-mail</label>
+              <div style="padding: 0.5rem 0.75rem; background: var(--hover-bg); border-radius: var(--small-corner); color: var(--main-text); border: 0.5px solid var(--strong-border); font-size: 0.9375rem;">
+                <?php echo htmlspecialchars($user->email); ?>
+              </div>
+            </div>
+          </div>
         </div>
 
         <?php if (!empty($enrolled_classes)): ?>
         <div class="profile-card">
           <h3 class="profile-card__title">My Classes</h3>
-          <div class="enrolled-list">
-            <?php foreach ($enrolled_classes as $c):
+          <div class="enrolled-list" style="display: flex; flex-direction: column; gap: 1rem;">
+            <?php foreach ($enrolled_classes as $c): 
               $cat = $cat_map[strtoupper($c['category'])] ?? 'default';
             ?>
-            <div class="enrolled-item">
-              <div class="enrolled-item__info">
-                <span class="tag tag-<?= $cat ?>"><?= htmlspecialchars($c['category']) ?></span>
-                <strong><?= htmlspecialchars($c['name']) ?></strong>
-                <span class="enrolled-item__meta"><?= htmlspecialchars($c['day']) ?> · <?= htmlspecialchars($c['time_start']) ?></span>
+            <div class="enrolled-item" style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 0.5px solid var(--border);">
+              <div class="enrolled-item__info" style="display: flex; flex-direction: column; gap: 0.25rem;">
+                <span class="tag tag-<?= $cat ?>" style="align-self: flex-start;"><?= htmlspecialchars($c['category']) ?></span>
+                <strong style="font-size: 1rem; color: white;"><?= htmlspecialchars($c['name']) ?></strong>
+                <span class="enrolled-item__meta" style="font-size: 0.8rem; color: var(--secondary-text);"><?= htmlspecialchars($c['day']) ?> · <?= htmlspecialchars($c['time_start']) ?></span>
               </div>
-              <div class="enrolled-item__action">
+              <div class="enrolled-item__action" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
                 <?php if ($c['my_rating']): ?>
-                  <span class="stars-display"><?= str_repeat('★', (int)$c['my_rating']) . str_repeat('☆', 5-(int)$c['my_rating']) ?></span>
+                  <span class="stars-display" style="color: #a38754;"><?= str_repeat('★', (int)$c['my_rating']) . str_repeat('☆', 5-(int)$c['my_rating']) ?></span>
                   <a href="review.php?class_id=<?= (int)$c['id'] ?>" class="btn btn-ghost btn-sm">Edit</a>
                 <?php else: ?>
                   <a href="review.php?class_id=<?= (int)$c['id'] ?>" class="btn btn-gold btn-sm">Leave review</a>
@@ -249,7 +232,7 @@ $cat_map = ['YOGA'=>'yoga','HIIT'=>'hiit','SPINNING'=>'spinning','PILATES'=>'pil
       <?php endif; ?>
     </div>
   </main>
-  <?php render_footer(); ?>
+  <?php render_footer('../'); ?>
   <?php render_toasts($session); ?>
   <script>setTimeout(() => document.querySelectorAll('.alert').forEach(e => e.remove()), 4000);</script>
 </body>

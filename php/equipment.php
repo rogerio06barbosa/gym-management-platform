@@ -59,7 +59,7 @@
     <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-<?php render_nav($session, 'equipment'); ?>
+<?php render_nav($session, 'equipment', '../'); ?>
 <main>  
     <section class="equipment-container classes-container">
     <div class="container">
@@ -109,5 +109,5 @@
     </div>
     </section>
 </main>
-<?php render_footer(); ?>
+<?php render_footer('../'); ?>
 </body>

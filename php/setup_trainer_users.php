@@ -1,8 +1,8 @@
 <?php
-require_once __DIR__ . '/../php/db.php';
+require_once 'db.php';
 
 $trainer_accounts = [
-    ['trainer_name' => 'Gonçalo Azevedo', 'first' => 'Gonçalo',  'last' => 'Azevedo',  'email' => 'goncaloazzevedo@gmail.com'],
+    ['trainer_name' => 'Gonçalo Azevedo', 'first' => 'Gonçalo',  'last' => 'Azevedo',  'email' => 'goncalo@apexgym.com'],
     ['trainer_name' => 'Rogério Barbosa', 'first' => 'Rogério',  'last' => 'Barbosa',  'email' => 'rogerio@apexgym.com'],
     ['trainer_name' => 'João Mucha',      'first' => 'João',     'last' => 'Mucha',    'email' => 'joao@apexgym.com'],
     ['trainer_name' => 'JCL',             'first' => 'JCL',      'last' => '',         'email' => 'jcl@apexgym.com'],
@@ -11,12 +11,12 @@ $trainer_accounts = [
 $default_password = password_hash('trainer123', PASSWORD_DEFAULT);
 
 foreach ($trainer_accounts as $ta) {
-    $check = $db->prepare("SELECT id, user_id FROM trainers WHERE name = :name");
-    $check->execute([':name' => $ta['trainer_name']]);
+    $check = $db->prepare("SELECT id, user_id FROM trainers WHERE lower(name) = ?");
+    $check->execute([strtolower($ta['trainer_name'])]);
     $trainer = $check->fetch();
 
     if (!$trainer) {
-        echo "Trainer not found: {$ta['trainer_name']}\n";
+        echo "Trainer not found in database: {$ta['trainer_name']}\n";
         continue;
     }
 
@@ -25,21 +25,24 @@ foreach ($trainer_accounts as $ta) {
         continue;
     }
 
-    $existing = $db->prepare("SELECT UserId FROM User WHERE Email = :email");
-    $existing->execute([':email' => $ta['email']]);
+    $existing = $db->prepare("SELECT UserId FROM User WHERE lower(Email) = ?");
+    $existing->execute([strtolower($ta['email'])]);
     $user = $existing->fetch();
 
     if ($user) {
         $user_id = $user['UserId'];
         echo "User account already exists ({$ta['email']}), linking...\n";
     } else {
+        $username = strtolower($ta['first'] . '.' . ($ta['last'] ?: 'gym'));
+
         $ins = $db->prepare("
-            INSERT INTO User (FirstName, LastName, Email, Password)
-            VALUES (:first, :last, :email, :password)
+            INSERT INTO User (FirstName, LastName, Username, Email, Password)
+            VALUES (:first, :last, :username, :email, :password)
         ");
         $ins->execute([
             ':first'    => $ta['first'],
             ':last'     => $ta['last'],
+            ':username' => $username,
             ':email'    => $ta['email'],
             ':password' => $default_password,
         ]);

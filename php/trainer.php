@@ -63,7 +63,7 @@ $cat_map = [
   <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-  <?php render_nav($session, 'trainers'); ?>
+  <?php render_nav($session, 'trainers', '../'); ?>
   <main>
     <section class="trainer-profile" aria-labelledby="trainer-name">
       <div class="container">
@@ -151,6 +151,6 @@ $cat_map = [
       </div>
     </section>
   </main>
-  <?php render_footer(); ?>
+  <?php render_footer('../'); ?>
 </body>
 </html>

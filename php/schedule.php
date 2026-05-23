@@ -84,7 +84,7 @@ $cat_map = [
   <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-  <?php render_nav($session, 'schedule'); ?>
+  <?php render_nav($session, 'schedule', '../'); ?>
 
   <main>
     <?php render_toasts($session); ?>
@@ -192,7 +192,7 @@ $cat_map = [
     </section>
   </main>
 
-  <?php render_footer(); ?>
+  <?php render_footer('../'); ?>
   <?php render_toasts($session); ?>
 </body>
 </html>

@@ -80,7 +80,7 @@ $selected_rating = (int)($_POST['rating'] ?? ($existing['rating'] ?? 0));
   <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-  <?php render_nav($session); ?>
+  <?php render_nav($session, 'review', '../'); ?>
   <main>
     <section class="review-section">
       <div class="container container--narrow">
@@ -122,14 +122,14 @@ $selected_rating = (int)($_POST['rating'] ?? ($existing['rating'] ?? 0));
             <button type="submit" class="btn btn-primary">
               <?= $existing ? 'Update review' : 'Submit review' ?>
             </button>
-            <a href="profile.php" class="btn btn-ghost btn-sm">Cancel</a>
+            <a href="profile.php" class="btn btn-ghost">Cancel</a>
           </div>
         </form>
 
       </div>
     </section>
   </main>
-  <?php render_footer(); ?>
+  <?php render_footer('../'); ?>
 
   <script>
     const stars   = document.querySelectorAll('.star-btn');

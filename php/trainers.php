@@ -35,7 +35,7 @@ function stars(float $r): string {
   <link href="../css/responsive.css" rel="stylesheet">
 </head>
 <body>
-  <?php render_nav($session, 'trainers'); ?>
+  <?php render_nav($session, 'trainers', '../'); ?>
   <main>
     <section class="section-trainers" aria-labelledby="trainers-heading">
       <div class="container">
@@ -68,6 +68,6 @@ function stars(float $r): string {
       </div>
     </section>
   </main>
-  <?php render_footer(); ?>
+  <?php render_footer('../'); ?>
 </body>
 </html>

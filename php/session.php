@@ -26,10 +26,14 @@ class Session {
     public function getRole(): ?string   { return $_SESSION['role']       ?? null; }
     public function getTrainerId(): ?int { return $_SESSION['trainer_id'] ?? null; }
 
+    public function getPhoto(): ?string  { return $_SESSION['user_photo'] ?? null; }
+
     public function setId(int $id): void        { $_SESSION['id']         = $id; }
     public function setName(string $n): void    { $_SESSION['name']       = $n; }
     public function setRole(string $r): void    { $_SESSION['role']       = $r; }
     public function setTrainerId(int $id): void { $_SESSION['trainer_id'] = $id; }
+
+    public function setPhoto(?string $p): void  { $_SESSION['user_photo'] = $p; }
 
     public function getCsrfToken(): string { return $_SESSION['csrf_token'] ?? ''; }
 

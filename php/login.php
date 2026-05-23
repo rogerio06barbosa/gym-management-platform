@@ -21,6 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $session->setId($user->id);
       $session->setName($user->name());
 
+      $session->setPhoto($user->photo);
+
       $stmt = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
       $stmt->execute([':uid' => $user->id]);
       $trainer = $stmt->fetch();
@@ -55,10 +57,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="../css/nav.css" rel="stylesheet">
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
+  <script src="../js/password.js" defer></script>
 </head>
 
 <body>
-  <?php render_nav($session); ?>
+  <?php render_nav($session, 'login', '../'); ?>
   <main>
     <section id="login">
       <form action="login.php" method="POST">
@@ -68,12 +71,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
         <label>E-mail <input type="email" name="email" required
             value="<?= isset($_POST['email']) ? htmlspecialchars($_POST['email']) : '' ?>"></label>
-        <label>Password <input type="password" name="password" required></label>
+        <div class="password-input-wrapper">
+        <label>Password <input type="password" id="password" name="password" required></label>
+          <button type="button" class="btn-toggle-password" onclick="togglePasswordVisibility('password', this)" aria-label="Show password">
+            <img src="../content/images/show_password.png" alt="Show" class="eye-icon">
+          </button>
+        </div>
         <button type="submit">Log in</button>
       </form>
     </section>
   </main>
-  <?php render_footer(); ?>
+  <?php render_footer('../'); ?>
   <?php render_toasts($session); ?>
 </body>
 

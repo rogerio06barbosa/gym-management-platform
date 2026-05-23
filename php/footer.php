@@ -1,4 +1,4 @@
-<?php function render_footer(): void { ?>
+<?php function render_footer(string $basePath = ''): void { ?>
 <footer class="site-footer">
   <div class="container">
     <span class="footer-brand">APEX GYM</span>

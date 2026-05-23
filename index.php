@@ -5,6 +5,9 @@ error_reporting(E_ALL);
 
 require_once __DIR__ . '/php/db.php';
 require_once __DIR__ . '/php/session.php';
+require_once __DIR__ . '/php/nav.php';
+require_once __DIR__ . '/php/footer.php';
+
 $session = new Session();
 
 $stmt = $db->prepare("SELECT * FROM classes ORDER BY id ASC LIMIT 4");
@@ -61,36 +64,7 @@ function trainer_color(int $index): string {
   <link href="css/responsive.css" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <nav class="site-nav" aria-label="Main navigation">
-      <div class="container">
-
-        <a href="index.php" class="nav-logo" aria-label="Apex Gym home">
-          <img src="content/images/logo2_nobg.png" alt="Apex Gym logo">
-        </a>
-
-        <ul class="nav-links">
-          <li><a href="php/schedule.php">Classes</a></li>
-          <li><a href="php/trainers.php">Trainers</a></li>
-          <li><a href="php/equipment.php">Equipment</a></li>
-        </ul>
-
-        <div class="nav-actions">
-          <?php if ($session->isLoggedIn()): ?>
-            <a href="php/profile.php" class="nav-profile-link"><?= htmlspecialchars($session->getName() ?? '') ?></a>
-            <?php if ($session->isTrainer()): ?>
-              <a href="php/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
-            <?php endif; ?>
-            <a href="php/logout.php" class="btn btn-ghost btn-sm">Log out</a>
-          <?php else: ?>
-            <a href="php/login.php" class="btn btn-ghost btn-login">Log in</a>
-            <a href="php/register.php" class="btn btn-primary btn-register">Join now</a>
-          <?php endif; ?>
-        </div>
-
-      </div>
-    </nav>
-  </header>
+  <?php render_nav($session, ''); ?>
 
   <main>
     <section class="hero" aria-labelledby="hero-heading">
@@ -106,7 +80,7 @@ function trainer_color(int $index): string {
           <?php if (!$session->isLoggedIn()): ?>
             <a href="php/register.php" class="btn btn-primary btn-lg">Get started</a>
           <?php endif; ?>
-          <a href="php/schedule.php" class="btn btn-gold btn-lg">Browse classes</a>
+          <a href="php/schedule.php" class="btn btn-ghost btn-lg">Browse classes</a>
         </div>
       </div>
     </section>
@@ -153,7 +127,7 @@ function trainer_color(int $index): string {
                   · <?= htmlspecialchars($class['location']) ?>
                 </p>
                 <p><?= (int)$class['enrolled'] ?> / <?= (int)$class['capacity'] ?> spots</p>
-                <a href="php/schedule.php" class="small-button">Enroll</a>
+                <a href="php/schedule.php?category=<?= urlencode($class['category']) ?>&day=<?= urlencode($class['day']) ?>" class="small-button">Enroll</a>
               </div>
             </li>
             <?php endforeach; ?>
@@ -199,20 +173,8 @@ function trainer_color(int $index): string {
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <span class="footer-brand">APEX GYM</span>
-      <nav aria-label="Footer navigation">
-        <ul class="footer-links">
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
-          <li><a href="#">Contact</a></li>
-        </ul>
-      </nav>
-      <span class="footer-copy">© 2026 ApexGym.</span>
-    </div>
-  </footer>
+  
+  <?php render_footer(''); ?>
 
   <?php if (!empty($session->getMessages())): ?>
     <div id="toast-container">

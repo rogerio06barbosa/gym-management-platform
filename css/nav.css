@@ -69,9 +69,10 @@
     margin: 0 auto;      
     height: 100%;     
 }
-.nav-profile-link {
+
+.nav-actions a.nav-profile-link {
     font-family: 'Figtree', sans-serif;
-    font-size: 0.9375rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: whitesmoke;
     text-decoration: none;
@@ -79,6 +80,6 @@
     white-space: nowrap;
 }
 
-.nav-profile-link:hover {
+.nav-actions a.nav-profile-link:hover {
     color: #a38754;
 }

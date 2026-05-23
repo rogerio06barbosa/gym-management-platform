@@ -61,6 +61,79 @@ body>main>section>form button:hover {
     transform: translateY(-2px);
 }
 
+.password-input-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 1em; 
+}
+
+.password-input-wrapper input {
+  margin-top: 0;
+  padding-right: 40px; 
+  width: 100%;
+}
+
+body>main>section>form button.btn-toggle-password {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%); 
+  background: transparent; 
+  width: auto;             
+  margin: 0;               
+  padding: 5px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  transition: transform 0.2s ease; 
+}
+
+body>main>section>form button.btn-toggle-password:hover {
+  background: transparent; 
+  transform: translateY(calc(-50% - 3px)); 
+}
+
+.eye-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0.6; 
+  transition: opacity 0.2s ease;
+  filter: brightness(0) invert(1);
+}
+
+body>main>section>form button.btn-toggle-password:hover .eye-icon {
+  opacity: 1; 
+}
+
+.trainer-edit-form .password-input-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.trainer-edit-form .password-input-wrapper input {
+  width: 100%;
+  padding-right: 2.5rem; 
+  box-sizing: border-box;
+}
+
+.trainer-edit-form .btn-toggle-password {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
 .error-msg {
     background-color: var(--error-bg, #2b1414);
     color: var(--error-text, #e67575);
@@ -77,35 +150,152 @@ body>main>section>form button:hover {
 
 .toast-notification {
     position: fixed;
-    top: 1.25rem;
-    right: 1.5rem;
-    background: #ffffff;
-    color: #111111;
-    border-left: 3px solid #a38754;
-    padding: 0.6rem 1rem;
-    border-radius: 4px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.22);
+    top: 200px;
+    right: 30px;
+    background-color: var(--hiit-bg, #0d2318);
+    color: var(--hiit-text, #3db882);
+    border: 1px solid #1a422b;
+    padding: 1rem 1.5rem;
+    border-radius: var(--small-corner, 8px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
     z-index: 9999;
     font-family: var(--text-font);
-    font-size: 0.875rem;
-    font-weight: 600;
-    min-width: 180px;
-    max-width: 280px;
-    pointer-events: none;
-    animation: slideInToast 0.25s ease-out forwards, fadeOutToast 0.3s ease-in 3.5s forwards;
-}
-
-.toast-notification.toast-error {
-    border-left-color: #c0392b;
-    color: #c0392b;
+    font-weight: 500;
+    pointer-events: none; 
+    animation: slideInToast 0.5s ease-out forwards, slideOutToast 0.5s ease-in 5s forwards;
 }
 
 @keyframes slideInToast {
-    from { transform: translateX(calc(100% + 2rem)); opacity: 0; }
-    to   { transform: translateX(0); opacity: 1; }
+    from { transform: translateX(120%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
 }
 
-@keyframes fadeOutToast {
-    from { opacity: 1; }
-    to   { opacity: 0; visibility: hidden; }
+@keyframes slideOutToast {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(120%); opacity: 0; visibility: hidden; }
+}
+
+body main section .container .review-form {
+    width: 100%;
+    max-width: 500px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--medium-corner);
+    padding: 2rem;
+    box-sizing: border-box;
+    margin: 2rem auto;
+    color: white;
+}
+
+.review-form .form-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1.5rem;
+}
+
+.review-form .form-field label {
+    padding: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    font-size: 1.1rem;
+    display: block;
+}
+
+.review-form .field-hint {
+    font-size: 0.85rem;
+    opacity: 0.6;
+    font-weight: normal;
+}
+
+.review-form textarea {
+    width: 100%;
+    background-color: #1a1a1a;
+    border: 1px solid var(--border, #333);
+    border-radius: var(--small-corner, 6px);
+    color: white;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+    margin-top: 0.25rem;
+    display: block;
+}
+
+.review-form textarea:focus {
+    outline: none;
+    border-color: var(--gold, #d4af37);
+}
+
+.review-form .star-picker {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+body main section .container .review-form .star-picker button.star-btn {
+    width: auto;
+    background-color: transparent;
+    color: #444;
+    font-size: 2.8rem;
+    line-height: 1;
+    margin: 0;
+    padding: 0 5px;
+    border: none;
+    cursor: pointer;
+    transition: color 0.15s ease, transform 0.1s ease;
+    box-shadow: none;
+}
+
+body main section .container .review-form .star-picker button.star-btn:hover {
+    background-color: transparent;
+    transform: scale(1.15);
+}
+
+body main section .container .review-form .star-picker button.star-btn.hover,
+body main section .container .review-form .star-picker button.star-btn.active {
+    color: var(--gold, #d4af37);
+}
+
+.review-form .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+body main section .container .review-form .form-actions button.btn-primary {
+    width: auto;
+    margin: 0;
+    padding: 0.75rem 1.5rem;
+    background-color: #a38754;
+    color: white;
+    border-radius: var(--small-corner);
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+body main section .container .review-form .form-actions button.btn-primary:hover {
+    background-color: black;
+    transform: translateY(-2px);
+}
+
+.review-form .form-actions .btn-ghost {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    width: auto;
+}
+
+.review-form .form-actions .btn-ghost:hover {
+    color: var(--gold, #d4af37);
+    background: transparent;
 }
