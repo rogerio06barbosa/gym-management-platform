@@ -109,7 +109,7 @@ function trainer_color(int $index): string {
           <?php if (!$session->isLoggedIn()): ?>
             <a href="php/register.php" class="btn btn-primary btn-lg">Get started</a>
           <?php endif; ?>
-          <a href="php/schedule.php" class="btn btn-gold btn-lg">Browse classes</a>
+          <a href="php/schedule.php" class="btn btn-ghost btn-lg">Browse classes</a>
         </div>
       </div>
     </section>
