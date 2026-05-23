@@ -37,10 +37,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $specialization  = trim($_POST['specialization']  ?? '');
     $certifications  = trim($_POST['certifications']  ?? '');
 
-    if (mb_strlen($bio) > 1000) {
+    if (strlen($bio) > 1000) {
         $errors[] = "Bio must be under 1000 characters.";
     }
-    if (mb_strlen($specialization) > 200) {
+    if (strlen($specialization) > 200) {
         $errors[] = "Specialization must be under 200 characters.";
     }
 
@@ -146,7 +146,7 @@ function initials(string $name): string {
             <label for="bio">Bio <span class="field-hint">(max 1000 chars)</span></label>
             <textarea id="bio" name="bio" rows="5" maxlength="1000"
                       placeholder="Tell members about your background, training philosophy, and what to expect from your classes..."><?= htmlspecialchars($trainer['bio'] ?? '') ?></textarea>
-            <span class="char-count" id="bio-count"><?= mb_strlen($trainer['bio'] ?? '') ?> / 1000</span>
+            <span class="char-count" id="bio-count"><?= strlen($trainer['bio'] ?? '') ?> / 1000</span>
           </div>
 
           <div class="form-field">
@@ -156,7 +156,15 @@ function initials(string $name): string {
             <span class="field-hint">One per line</span>
           </div>
 
-          
+          <div class="form-actions" style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary" style="padding: 12px 22px; font-size: 1.2rem;">Save changes</button>
+            
+            <a href="trainer_dashboard.php" class="btn btn-ghost" style="padding: 10px 20px; border: 1px solid var(--strong-border, #ccc); text-decoration: none; color: inherit; border-radius: 4px; display: inline-flex; align-items: center;">Cancel</a>
+            
+            <a href="trainer.php?id=<?= $trainer_id ?>" class="btn btn-ghost btn-sm" target="_blank" style="margin-left: auto; text-decoration: none; display: inline-flex; align-items: center;">
+              Preview public profile ↗
+            </a>
+          </div>
         </form>
 
       </div>

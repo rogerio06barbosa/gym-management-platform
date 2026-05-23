@@ -4,6 +4,7 @@ CREATE TABLE trainers (
   id             INTEGER PRIMARY KEY AUTOINCREMENT,
   name           TEXT NOT NULL,       -- Ex: "Gonçalo Azevedo"
   specialization TEXT,                -- Ex: "HIIT · Strength"
+  certifications TEXT,                -- Ex: "First Aid & CPR"
   rating         REAL DEFAULT 5.0,    -- Ex: 4.9
   bio            TEXT,                -- Short trainer description
   image_path     TEXT,                -- Ex: "content/images/trainer1.jpg"

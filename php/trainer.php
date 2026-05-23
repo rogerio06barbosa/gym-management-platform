@@ -88,7 +88,7 @@ $cat_map = [
           </div>
         <?php endif; ?>
         <?php if (!empty($trainer['certifications'])): ?>
-          <div class="trainer-profile__bio">
+          <div class="trainer-profile__bio" style="margin-top: 2em;">
             <h2>Certifications</h2>
             <?php foreach (explode("\n", $trainer['certifications']) as $cert): ?>
               <?php if (trim($cert)): ?>
