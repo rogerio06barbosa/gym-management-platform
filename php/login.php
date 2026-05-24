@@ -26,17 +26,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $user = User::getUserWithPassword($db, $email, $password);
 
         if ($user !== null) {
+          if (isset($user->is_active) && $user->is_active == 0) { 
+                $error = "Your account has been deactivated. Please contact support.";
+          }
+          else {
             session_regenerate_id(true);
 
             $session->setId($user->id);
             $session->setName($user->name());
             $session->setPhoto($user->photo);
 
-            $stmt = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
-            $stmt->execute([':uid' => $user->id]);
-            $trainer = $stmt->fetch();
+            $stmtAdmin = $db->prepare("SELECT id FROM admins WHERE user_id = :uid");
+            $stmtAdmin->execute([':uid' => $user->id]);
+            $admin = $stmtAdmin->fetch();
 
-            if ($trainer) {
+            $stmtTrainer = $db->prepare("SELECT id FROM trainers WHERE user_id = :uid");
+            $stmtTrainer->execute([':uid' => $user->id]);
+            $trainer = $stmtTrainer->fetch();
+
+            if ($admin) {
+                $session->setRole('admin');
+                $session->setAdminId((int)$admin['id']); 
+            } elseif ($trainer) {
                 $session->setRole('trainer');
                 $session->setTrainerId((int)$trainer['id']);
             } else {
@@ -46,9 +57,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $session->addMessage('success', 'Welcome back, ' . e($user->firstName) . '!');
             header('Location: ../index.php');
             exit;
+          }  
         } else {
             $error = "Invalid e-mail or password.";
-        }
+        }  
     }
 }
 ?>

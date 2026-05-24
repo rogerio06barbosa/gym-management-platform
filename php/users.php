@@ -8,6 +8,7 @@ class User {
     public string $email;
     public ?string $username;
     public ?string $photo;
+    public int $is_active = 1; 
 
     public function __construct(int $id, string $firstName, string $lastName, string $email, ?string $username, ?string $photo = null)
     {
@@ -59,7 +60,7 @@ class User {
     
     public static function getUserWithPassword(PDO $db, string $email, string $password) : ?User {
       $stmt = $db->prepare('
-        SELECT UserId, FirstName, LastName, Username, Email, Password, Photo_path
+        SELECT UserId, FirstName, LastName, Username, Email, Password, Photo_path, is_active
         FROM User 
         WHERE lower(Email) = ?
       ');
@@ -68,7 +69,7 @@ class User {
       $userData = $stmt->fetch(PDO::FETCH_ASSOC);
   
       if ($userData && password_verify($password, $userData['Password'])) {
-        return new User(
+        $user = new User(
           (int)$userData['UserId'],
           $userData['FirstName'],
           $userData['LastName'],
@@ -76,6 +77,10 @@ class User {
           $userData['Username'] ?? null,
           $userData['Photo_path'] ?? null
         );
+
+        $user->is_active = (int)$userData['is_active']; 
+
+        return $user;
       } 
       
       return null;

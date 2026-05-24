@@ -57,6 +57,8 @@ function render_nav(Session $session, string $active = '', string $basePath = ''
 
           <?php if ($session->isTrainer()): ?>
             <a href="<?= $basePath ?>php/trainer_dashboard.php" class="btn btn-ghost">Dashboard</a>
+          <?php elseif ($session->isAdmin()): ?>
+            <a href="<?= $basePath ?>php/admin_dashboard.php" class="btn btn-ghost">Dashboard</a>
           <?php endif; ?>
           <a href="<?= $basePath ?>php/logout.php" class="btn btn-ghost">Log out</a>
 

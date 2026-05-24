@@ -32,6 +32,7 @@ class Session {
 
     public function isLoggedIn(): bool  { return isset($_SESSION['id']); }
     public function isTrainer(): bool   { return $this->getRole() === 'trainer' && isset($_SESSION['trainer_id']); }
+    public function isAdmin(): bool   { return $this->getRole() === 'admin'; }
 
     public function logout(): void {
         $_SESSION = [];
@@ -48,12 +49,14 @@ class Session {
     public function getName(): ?string   { return $_SESSION['name']       ?? null; }
     public function getRole(): ?string   { return $_SESSION['role']       ?? null; }
     public function getTrainerId(): ?int { return $_SESSION['trainer_id'] ?? null; }
+    public function getAdminId(): ?int { return $_SESSION['admin_id'] ?? null; }
     public function getPhoto(): ?string  { return $_SESSION['user_photo'] ?? null; }
 
     public function setId(int $id): void        { $_SESSION['id']         = $id; }
     public function setName(string $n): void    { $_SESSION['name']       = $n; }
     public function setRole(string $r): void    { $_SESSION['role']       = $r; }
     public function setTrainerId(int $id): void { $_SESSION['trainer_id'] = $id; }
+    public function setAdminId(int $id): void { $_SESSION['admin_id'] = $id; }
     public function setPhoto(?string $p): void  { $_SESSION['user_photo'] = $p; }
 
     public function getCsrfToken(): string { return $_SESSION['csrf_token'] ?? ''; }

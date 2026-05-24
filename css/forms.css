@@ -304,3 +304,148 @@ body main section .container .review-form .form-actions button.btn-primary:hover
     color: var(--gold, #d4af37);
     background: transparent;
 }
+
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+}
+
+.form-group label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-control {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    background-color: #ffffff;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #2563eb; 
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-help {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: -0.2rem;
+}
+
+.role-selector {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.role-card {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+}
+
+.role-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.role-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem 0.5rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+    background: #f9fafb;
+    text-align: center;
+}
+
+.role-content strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    color: #111827;
+}
+
+.role-content span {
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+
+.role-card:hover .role-content {
+    border-color: #d1d5db;
+    background: #f3f4f6;
+}
+
+.role-card.role-member input[type="radio"]:checked ~ .role-content {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+}
+
+.role-card.role-member input[type="radio"]:checked ~ .role-content strong {
+    color: #10b981;
+}
+
+.role-card.role-trainer input[type="radio"]:checked ~ .role-content {
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.05);
+}
+
+.role-card.role-trainer input[type="radio"]:checked ~ .role-content strong {
+    color: #2563eb;
+}
+
+.role-card.role-admin input[type="radio"]:checked ~ .role-content {
+    border-color: #9333ea;
+    background: rgba(147, 51, 234, 0.05);
+}
+
+.role-card.role-admin input[type="radio"]:checked ~ .role-content strong {
+    color: #9333ea;
+}
+
+.role-card.eq-available input[type="radio"]:checked ~ .role-content {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+}
+.role-card.eq-available input[type="radio"]:checked ~ .role-content strong {
+    color: #10b981;
+}
+
+.role-card.eq-maintenance input[type="radio"]:checked ~ .role-content {
+    border-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.05);
+}
+.role-card.eq-maintenance input[type="radio"]:checked ~ .role-content strong {
+    color: #f59e0b;
+}
+
+.role-card.class-cat input[type="radio"]:checked ~ .role-content {
+    border-color: #a38754;
+    background: rgba(163, 135, 84, 0.05);
+}
+.role-card.class-cat input[type="radio"]:checked ~ .role-content strong {
+    color: #a38754;
+}

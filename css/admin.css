@@ -1,0 +1,145 @@
+.admin-dashboard {
+    margin-top: 3rem;
+    margin-bottom: 5rem;
+}
+
+.admin-header {
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border-color, #333);
+    padding-bottom: 1rem;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #222;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--secondary-text, #aaa);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    color: var(--accent-color, #a38754);
+    border-bottom: 2px solid var(--accent-color, #a38754);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.section-title-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.search-box {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.search-box input {
+    padding: 0.5rem 1rem;
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 4px;
+    width: 260px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #141414;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.admin-table th, .admin-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #222;
+}
+
+.admin-table th {
+    background: #1c1c1c;
+    color: var(--secondary-text, #aaa);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-table tr:hover td {
+    background: #1a1a1a;
+}
+
+.admin-modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex; justify-content: center; align-items: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 9999;
+}
+
+.admin-modal.active {
+    opacity: 1; pointer-events: auto;
+}
+
+.modal-content {
+    background: #181818;
+    border: 1px solid #333;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%; max-width: 550px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.close-btn {
+    background: transparent; 
+    border:none; 
+    color: white; 
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row label { 
+    flex: 1; 
+}
+
+.modal-footer {
+    display: flex; 
+    justify-content: flex-end; 
+    gap: 1rem; 
+    margin-top: 1.5rem;
+}
