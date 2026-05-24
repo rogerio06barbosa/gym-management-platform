@@ -127,7 +127,7 @@ class User {
     }
 
     public static function updatePhoto(PDO $db, int $id, string $path): void {
-        $db->prepare('UPDATE User SET photo_path = ? WHERE UserId = ?')->execute([$path, $id]);
+        $db->prepare('UPDATE User SET Photo_path = ? WHERE UserId = ?')->execute([$path, $id]);
     }
 
     public static function verifyPassword(PDO $db, int $id, string $password): bool {

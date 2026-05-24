@@ -162,17 +162,22 @@ body>main>section>form button.btn-toggle-password:hover .eye-icon {
     font-family: var(--text-font);
     font-weight: 500;
     pointer-events: none; 
-    animation: slideInToast 0.5s ease-out forwards, slideOutToast 0.5s ease-in 5s forwards;
+    animation: slideInToast 0.5s ease-out forwards, fadeOutToast 0.5s ease-in 5s forwards;
+}
+
+.toast-notification.toast-error {
+    border-left-color: #c0392b;
+    color: #c0392b;
 }
 
 @keyframes slideInToast {
-    from { transform: translateX(120%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
+    from { transform: translateX(calc(100% + 2rem)); opacity: 0; }
+    to   { transform: translateX(0); opacity: 1; }
 }
 
-@keyframes slideOutToast {
-    from { transform: translateX(0); opacity: 1; }
-    to { transform: translateX(120%); opacity: 0; visibility: hidden; }
+@keyframes fadeOutToast {
+    from { opacity: 1; }
+    to   { opacity: 0; visibility: hidden; }
 }
 
 body main section .container .review-form {

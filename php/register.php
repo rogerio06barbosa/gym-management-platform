@@ -26,27 +26,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'username'  => $username,
             'email'     => $email,
         ];
+        
         if (User::registerUser($db, $userData, $password)) {   
-            $stmtUser = $db->prepare("SELECT UserId FROM User WHERE lower(Email) = ?");
-            $stmtUser->execute([strtolower($email)]);
-            $newUserId = $stmtUser->fetchColumn();
-
-            if ($newUserId) {
-                $fullName = trim($firstName . ' ' . $lastName);
-                
-                $stmtTrainer = $db->prepare("SELECT id FROM trainers WHERE lower(name) = ? AND user_id IS NULL");
-                $stmtTrainer->execute([strtolower($fullName)]);
-                $trainer = $stmtTrainer->fetch();
-
-                if ($trainer) {
-                    $linkStmt = $db->prepare("UPDATE trainers SET user_id = :uid WHERE id = :tid");
-                    $linkStmt->execute([
-                        ':uid' => (int)$newUserId, 
-                        ':tid' => (int)$trainer['id']
-                    ]);
-                }
-            }
-         
             $session->addMessage('success', 'Account created! Please log in.');
             header('Location: login.php');
             exit;
@@ -70,6 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
   <script src="../js/password.js" defer></script>
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'register', '../'); ?>

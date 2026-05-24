@@ -118,6 +118,7 @@ $cat_map = ['YOGA'=>'yoga','HIIT'=>'hiit','SPINNING'=>'spinning','PILATES'=>'pil
   <link href="../css/tag.css" rel="stylesheet">
   <link href="../css/trainers.css" rel="stylesheet">
   <link href="../css/responsive.css" rel="stylesheet">
+  <link href="../css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, 'profile', '../'); ?>
@@ -161,10 +162,22 @@ $cat_map = ['YOGA'=>'yoga','HIIT'=>'hiit','SPINNING'=>'spinning','PILATES'=>'pil
           </span>
         </div>
 
+        <?php
+        $mem_stmt = $db->prepare("SELECT mp.name FROM user_memberships um JOIN membership_plans mp ON um.plan_id = mp.id WHERE um.user_id = :uid");
+        $mem_stmt->execute([':uid' => $session->getId()]);
+        $mem = $mem_stmt->fetch();
+        ?>
+        <?php if ($mem): ?>
+          <span class="profile-role" style="background: #271c08; color: #c98a1a; border-color: #c98a1a;">
+            <?= htmlspecialchars($mem['name']) ?> Plan
+          </span>
+        <?php endif; ?>
+
         <div style="display: flex; flex-direction: column; gap: 0.5rem; width: 100%; margin-top: 1rem;">
-          <a href="profile_edit.php" class="btn btn-primary" style="text-align: center;">Edit Profile</a>
+          <a href="profile_edit.php" class="btn btn-primary" style="text-align: center; margin-bottom: 1em;">Edit Profile</a>
+          <a href="membership.php" class="btn btn-gold" style="text-align: center; margin-bottom: 1em;">Membership</a>
           <?php if (method_exists($session, 'isTrainer') && $session->isTrainer()): ?>
-            <a href="trainer_dashboard.php" class="btn btn-gold" style="text-align: center; margin-top: 5px;">Go to Dashboard</a>
+            <a href="trainer_dashboard.php" class="btn btn-ghost" style="text-align: center;">Dashboard</a>
           <?php endif; ?>
         </div>
       </aside>

@@ -104,7 +104,7 @@ button {
 .btn-ghost:hover {
     background: black;
     color: #fff;
-    transform: translateY(-2px); 
+    transform: translateY(-2px);
 }
 
 .btn-primary {
@@ -195,5 +195,20 @@ button {
 .btn-gold:hover {
     background: #a38754;
     color: #0e0e0d;
+    transform: translateY(-2px);
+}
+.btn-waitlist {
+    background: transparent;
+    border: 1.5px solid #c98a1a;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-waitlist:hover {
+    background: #c98a1a;
+    color: #fff;
     transform: translateY(-2px);
 }

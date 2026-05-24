@@ -21,6 +21,8 @@
     font-size: 1.1rem;
     color: #666;
     font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .stat-card {
@@ -219,4 +221,34 @@
     border: none;
     border-radius: 50%; 
     display: inline-block; 
+}
+
+.waitlist-info {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+    gap: 0.5rem;
+    flex-wrap: wrap; 
+    margin-left: auto; 
+}
+
+.waitlist-info form {
+    margin: 0;
+    display: flex;
+}
+
+.waitlist-badge {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #c98a1a;
+    background: #271c08;
+    border-radius: var(--circle-corner);
+    padding: 0.15rem 0.5rem;
+    white-space: nowrap;
+}
+
+.waitlist-count {
+    font-size: 0.7rem;
+    color: var(--secondary-text);
+    white-space: nowrap;
 }
