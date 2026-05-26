@@ -1,27 +1,24 @@
 (function () {
-  const bell       = document.getElementById('notif-bell');
-  const badge      = document.getElementById('notif-badge');
-  const dropdown   = document.getElementById('notif-dropdown');
-  const list       = document.getElementById('notif-list');
-  const markBtn    = document.getElementById('notif-mark-read');
-  const csrfToken  = document.querySelector('meta[name="csrf-token"]')?.content ?? '';
-  const apiBase    = document.querySelector('meta[name="api-base"]')?.content ?? '../php/';
+  const bell      = document.getElementById('notif-bell');
+  const badge     = document.getElementById('notif-badge');
+  const dropdown  = document.getElementById('notif-dropdown');
+  const list      = document.getElementById('notif-list');
+  const markBtn   = document.getElementById('notif-mark-read');
+  const csrfToken = window.CSRF_TOKEN ?? '';
+  const apiBase   = window.API_BASE   ?? '../php/';
 
   if (!bell) return;
 
   function timeAgo(dateStr) {
     const diff = Math.floor((Date.now() - new Date(dateStr)) / 1000);
-    if (diff < 60)   return 'Just now';
-    if (diff < 3600) return Math.floor(diff / 60) + 'm ago';
-    if (diff < 86400)return Math.floor(diff / 3600) + 'h ago';
+    if (diff < 60)    return 'Just now';
+    if (diff < 3600)  return Math.floor(diff / 60) + 'm ago';
+    if (diff < 86400) return Math.floor(diff / 3600) + 'h ago';
     return Math.floor(diff / 86400) + 'd ago';
   }
 
   function typeIcon(type) {
-    const icons = {
-      enrollment: '✅', cancellation: '❌', waitlist: '⏳',
-      waitlist_promoted: '🎉', membership: '⭐', reminder: '🔔'
-    };
+    const icons = { enrollment: '✅', cancellation: '❌', waitlist: '⏳', waitlist_promoted: '🎉', membership: '⭐', reminder: '🔔' };
     return icons[type] ?? '📢';
   }
 
@@ -29,19 +26,16 @@
     try {
       const res  = await fetch(apiBase + 'api_notifications.php?action=list');
       const data = await res.json();
-
       if (data.unread > 0) {
         badge.textContent = data.unread > 9 ? '9+' : data.unread;
         badge.style.display = 'flex';
       } else {
         badge.style.display = 'none';
       }
-
       if (!data.notifications || data.notifications.length === 0) {
         list.innerHTML = '<li class="notif-empty">No notifications yet.</li>';
         return;
       }
-
       list.innerHTML = data.notifications.map(n => `
         <li class="notif-item ${n.is_read == 0 ? 'notif-unread' : ''}">
           <span class="notif-icon">${typeIcon(n.type)}</span>
@@ -50,15 +44,11 @@
             <p class="notif-msg">${n.message}</p>
             <span class="notif-time">${timeAgo(n.created_at)}</span>
           </div>
-        </li>
-      `).join('');
-
-    } catch (err) {
-      console.warn('Notifications fetch failed:', err);
-    }
+        </li>`).join('');
+    } catch (err) {}
   }
 
-  bell.addEventListener('click', (e) => {
+  bell.addEventListener('click', e => {
     e.stopPropagation();
     const open = dropdown.classList.toggle('notif-open');
     if (open) fetchNotifications();

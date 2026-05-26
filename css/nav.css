@@ -84,3 +84,7 @@
 .nav-actions a.nav-profile-link:hover {
     color: #a38754;
 }
+.site-nav {
+    position: relative;
+    z-index: 100;
+}

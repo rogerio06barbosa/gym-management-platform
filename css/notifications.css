@@ -35,6 +35,7 @@
 
 .notif-dropdown {
   display: none;
+  pointer-events: none;
   position: absolute;
   top: calc(100% + 0.75rem);
   right: 0;
@@ -47,7 +48,10 @@
   overflow: hidden;
 }
 
-.notif-dropdown.notif-open { display: block; }
+.notif-dropdown.notif-open {
+  display: block;
+  pointer-events: auto;
+}
 
 .notif-header {
   display: flex;

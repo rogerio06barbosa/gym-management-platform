@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
 
-/* Avatar circles used on index.php */
 .profile-picture {
   border-radius: 50%;
   display: flex;
@@ -18,9 +17,6 @@
 .profile-picture.color-c { background: #271c08; color: #c98a1a; }
 .profile-picture.color-d { background: #281220; color: #c96090; }
 
-/* =============================================
-   PROFILE PAGE LAYOUT
-   ============================================= */
 
 .profile-page {
   display: grid;
@@ -32,7 +28,6 @@
   align-items: start;
 }
 
-/* ---- Sidebar ---- */
 .profile-sidebar {
   background: var(--card-bg);
   border: 0.5px solid var(--border);
@@ -115,7 +110,6 @@
   color: var(--secondary-text);
 }
 
-/* ---- Main column ---- */
 .profile-main {
   display: flex;
   flex-direction: column;
@@ -194,7 +188,6 @@
   border-color: #a38754;
 }
 
-/* Profile Edit Page Preview Styling */
 .profile-preview {
   display: flex;
   align-items: center;
@@ -238,3 +231,85 @@
   display: block;
 }
 
+
+@media (max-width: 768px) {
+  .profile-page {
+    grid-template-columns: 1fr;
+    margin: 1rem auto;
+    padding: 0 1rem 3rem;
+    gap: 1rem;
+  }
+
+  .profile-sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: left;
+    padding: 1.25rem;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .profile-avatar-wrap {
+    flex-shrink: 0;
+  }
+
+  .profile-sidebar__info {
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .profile-sidebar__info h2 {
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .profile-sidebar > div[style] {
+    width: 100%;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    gap: 0.5rem !important;
+  }
+
+  .profile-sidebar > div[style] a {
+    flex: 1;
+    min-width: 120px;
+    font-size: 0.8125rem;
+    padding: 8px 12px;
+  }
+
+  .profile-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    padding: 1rem;
+  }
+
+  .profile-card__title {
+    margin-bottom: 0.875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-sidebar {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-sidebar__info {
+    align-items: center;
+  }
+
+  .profile-sidebar > div[style] {
+    flex-direction: column !important;
+  }
+
+  .profile-sidebar > div[style] a {
+    width: 100%;
+  }
+}

@@ -14,8 +14,9 @@
 
 .trainers-list {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
   gap: 0.75rem;
+  justify-content: center;
 }
 
 .back-link {
