@@ -1,8 +1,8 @@
 <?php
-require_once 'db.php';
-require_once 'session.php';
-require_once 'nav.php';
-require_once 'footer.php';
+require_once __DIR__ . '/../php/db.php';
+require_once __DIR__ . '/../utils/session.php';
+require_once __DIR__ . '/../templates/nav.php';
+require_once __DIR__ . '/../templates/footer.php';
 
 $session    = new Session();
 $trainer_id = (int)($_GET['id'] ?? 0);
@@ -128,7 +128,7 @@ $cat_map = [
               <?php if (!$session->isLoggedIn()): ?>
                 <a href="login.php" class="btn btn-ghost btn-sm">Log in to enroll</a>
               <?php elseif ($is_enrolled): ?>
-                <form action="enroll.php" method="POST">
+                <form action="../actions/enroll.php" method="POST">
                   <input type="hidden" name="action"     value="cancel">
                   <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
@@ -137,7 +137,7 @@ $cat_map = [
               <?php elseif ($is_full): ?>
                 <button type="button" class="btn btn-ghost btn-sm" disabled>Sold out</button>
               <?php else: ?>
-                <form action="enroll.php" method="POST">
+                <form action="../actions/enroll.php" method="POST">
                   <input type="hidden" name="action"     value="enroll">
                   <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">

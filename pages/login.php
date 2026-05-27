@@ -1,11 +1,11 @@
 <?php
-require_once 'db.php';
-require_once 'users.php';
-require_once 'session.php';
-require_once 'security.php';
-require_once 'nav.php';
-require_once 'footer.php';
-require_once 'toasts.php';
+require_once __DIR__ . '/../php/db.php';
+require_once __DIR__ . '/../utils/users.php';
+require_once __DIR__ . '/../utils/session.php';
+require_once __DIR__ . '/../utils/security.php';
+require_once __DIR__ . '/../templates/nav.php';
+require_once __DIR__ . '/../templates/footer.php';
+require_once __DIR__ . '/../templates/toasts.php';
 
 $session = new Session();
 $error   = '';

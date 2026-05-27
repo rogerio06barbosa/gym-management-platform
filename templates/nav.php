@@ -1,9 +1,9 @@
 <?php
 function render_nav(Session $session, string $active = '', string $basePath = ''): void {
     $links = [
-        'schedule'  => ['href' => $basePath . 'php/schedule.php',  'label' => 'Classes'],
-        'trainers'  => ['href' => $basePath . 'php/trainers.php',  'label' => 'Trainers'],
-        'equipment' => ['href' => $basePath . 'php/equipment.php', 'label' => 'Equipment'],
+        'schedule'  => ['href' => $basePath . 'pages/schedule.php',  'label' => 'Classes'],
+        'trainers'  => ['href' => $basePath . 'pages/trainers.php',  'label' => 'Trainers'],
+        'equipment' => ['href' => $basePath . 'pages/equipment.php', 'label' => 'Equipment'],
     ];
 ?>
 <header>
@@ -27,7 +27,7 @@ function render_nav(Session $session, string $active = '', string $basePath = ''
       <div class="nav-actions">
         <?php if ($session->isLoggedIn()): ?>
 
-          <a href="<?= $basePath ?>php/profile.php" class="nav-profile-link">
+          <a href="<?= $basePath ?>pages/profile.php" class="nav-profile-link">
             <?php $photoPath = $session->getPhoto(); ?>
             <?php if ($photoPath): ?>
               <img src="<?= $basePath ?><?= htmlspecialchars($photoPath) ?>" alt="Profile" class="nav-avatar">
@@ -56,15 +56,15 @@ function render_nav(Session $session, string $active = '', string $basePath = ''
           </div>
 
           <?php if (method_exists($session, 'isTrainer') && $session->isTrainer()): ?>
-            <a href="<?= $basePath ?>php/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
+            <a href="<?= $basePath ?>pages/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
           <?php elseif (method_exists($session, 'isAdmin') && $session->isAdmin()): ?>
             <a href="<?= $basePath ?>php/admin_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
           <?php endif; ?>
-          <a href="<?= $basePath ?>php/logout.php" class="btn btn-ghost btn-sm">Log out</a>
+          <a href="<?= $basePath ?>actions/logout.php" class="btn btn-ghost btn-sm">Log out</a>
 
         <?php else: ?>
-          <a href="<?= $basePath ?>php/login.php" class="btn btn-ghost btn-login">Log in</a>
-          <a href="<?= $basePath ?>php/register.php" class="btn btn-primary btn-register">Join now</a>
+          <a href="<?= $basePath ?>pages/login.php" class="btn btn-ghost btn-login">Log in</a>
+          <a href="<?= $basePath ?>pages/register.php" class="btn btn-primary btn-register">Join now</a>
         <?php endif; ?>
       </div>
 
@@ -75,7 +75,7 @@ function render_nav(Session $session, string $active = '', string $basePath = ''
 <?php if ($session->isLoggedIn()): ?>
 <script>
   window.CSRF_TOKEN = '<?= htmlspecialchars($session->getCsrfToken()) ?>';
-  window.API_BASE   = '<?= htmlspecialchars($basePath) ?>php/';
+  window.API_BASE   = '<?= htmlspecialchars($basePath) ?>api/';
 </script>
 <script src="<?= $basePath ?>js/notifications.js" defer></script>
 <?php endif; ?>

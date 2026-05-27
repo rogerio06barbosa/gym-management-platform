@@ -4,9 +4,9 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 require_once __DIR__ . '/php/db.php';
-require_once __DIR__ . '/php/session.php';
-require_once __DIR__ . '/php/nav.php';
-require_once __DIR__ . '/php/footer.php';
+require_once __DIR__ . '/utils/session.php';
+require_once __DIR__ . '/templates/nav.php';
+require_once __DIR__ . '/templates/footer.php';
 
 $session = new Session();
 
@@ -62,7 +62,7 @@ function trainer_color(int $index): string {
   <link href="css/tag.css" rel="stylesheet">
   <link href="css/trainers.css" rel="stylesheet">
   <link href="css/responsive.css" rel="stylesheet">
-  <link href="../css/notifications.css" rel="stylesheet">
+  <link href="css/notifications.css" rel="stylesheet">
 </head>
 <body>
   <?php render_nav($session, '', ''); ?>
@@ -79,9 +79,9 @@ function trainer_color(int $index): string {
         </p>
         <div class="hero__actions">
           <?php if (!$session->isLoggedIn()): ?>
-            <a href="php/register.php" class="btn btn-primary btn-lg">Get started</a>
+            <a href="pages/register.php" class="btn btn-primary btn-lg">Get started</a>
           <?php endif; ?>
-          <a href="php/schedule.php" class="btn btn-ghost btn-lg">Browse classes</a>
+          <a href="pages/schedule.php" class="btn btn-ghost btn-lg">Browse classes</a>
         </div>
       </div>
     </section>
@@ -107,7 +107,7 @@ function trainer_color(int $index): string {
       <div class="container">
 
         <h2 id="classes-heading">Upcoming classes</h2>
-        <a href="php/schedule.php" class="btn btn-ghost btn-sm">View full schedule</a>
+        <a href="pages/schedule.php" class="btn btn-ghost btn-sm">View full schedule</a>
 
         <?php if (empty($upcoming_classes)): ?>
           <p class="empty-state">No classes scheduled at the moment.</p>
@@ -128,7 +128,7 @@ function trainer_color(int $index): string {
                   · <?= htmlspecialchars($class['location']) ?>
                 </p>
                 <p><?= (int)$class['enrolled'] ?> / <?= (int)$class['capacity'] ?> spots</p>
-                <a href="php/schedule.php?category=<?= urlencode($class['category']) ?>&day=<?= urlencode($class['day']) ?>" class="small-button">Enroll</a>
+                <a href="pages/schedule.php?category=<?= urlencode($class['category']) ?>&day=<?= urlencode($class['day']) ?>" class="small-button">Enroll</a>
               </div>
             </li>
             <?php endforeach; ?>
@@ -164,7 +164,7 @@ function trainer_color(int $index): string {
                   <?= str_repeat('★', (int)round($trainer['rating'] ?? 5)) ?>
                   <?= number_format((float)($trainer['rating'] ?? 5), 1) ?>
                 </p>
-                <a href="php/trainer.php?id=<?= (int)$trainer['id'] ?>">View profile</a>
+                <a href="pages/trainer.php?id=<?= (int)$trainer['id'] ?>">View profile</a>
               </div>
             </li>
             <?php endforeach; ?>

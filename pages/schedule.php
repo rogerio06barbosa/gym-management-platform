@@ -1,9 +1,9 @@
 <?php
-require_once 'db.php';
-require_once 'session.php';
-require_once 'nav.php';
-require_once 'footer.php';
-require_once 'toasts.php';
+require_once __DIR__ . '/../php/db.php';
+require_once __DIR__ . '/../utils/session.php';
+require_once __DIR__ . '/../templates/nav.php';
+require_once __DIR__ . '/../templates/footer.php';
+require_once __DIR__ . '/../templates/toasts.php';
 
 $session = new Session();
 
@@ -179,7 +179,7 @@ $cat_map = [
                 <a href="login.php" class="btn btn-ghost btn-sm">Log in to enroll</a>
 
               <?php elseif ($is_enrolled): ?>
-                <form action="enroll.php" method="POST">
+                <form action="../actions/enroll.php" method="POST">
                   <input type="hidden" name="action"     value="cancel">
                   <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
@@ -189,7 +189,7 @@ $cat_map = [
               <?php elseif ($on_waitlist): ?>
                 <div class="waitlist-info">
                   <span class="waitlist-badge">Waitlisted</span>
-                  <form action="enroll.php" method="POST">
+                  <form action="../actions/enroll.php" method="POST">
                     <input type="hidden" name="action"     value="leave_waitlist">
                     <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
@@ -202,7 +202,7 @@ $cat_map = [
                   <?php if ($waitlist_count > 0): ?>
                     <span class="waitlist-count"><?= $waitlist_count ?> waiting</span>
                   <?php endif; ?>
-                  <form action="enroll.php" method="POST">
+                  <form action="../actions/enroll.php" method="POST">
                     <input type="hidden" name="action"     value="waitlist">
                     <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
@@ -211,7 +211,7 @@ $cat_map = [
                 </div>
 
               <?php else: ?>
-                <form action="enroll.php" method="POST">
+                <form action="../actions/enroll.php" method="POST">
                   <input type="hidden" name="action"     value="enroll">
                   <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
