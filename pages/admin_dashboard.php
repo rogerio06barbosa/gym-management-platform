@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/../database/db.php';
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../templates/nav.php';
 require_once __DIR__ . '/../templates/footer.php';
@@ -27,23 +27,14 @@ $trainers = $db->query("SELECT id, name FROM trainers ORDER BY name ASC")->fetch
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard — Apex Gym</title>
     <link href="../css/base.css" rel="stylesheet">
-    <link href="../css/badge.css" rel="stylesheet">
     <link href="../css/buttons.css" rel="stylesheet">
     <link href="../css/cards.css" rel="stylesheet">
     <link href="../css/classes.css" rel="stylesheet">
-    <link href="../css/filter.css" rel="stylesheet">
     <link href="../css/footer.css" rel="stylesheet">
     <link href="../css/forms.css" rel="stylesheet">
-    <link href="../css/hero.css" rel="stylesheet">
-    <link href="../css/menu.css" rel="stylesheet">
     <link href="../css/nav.css" rel="stylesheet">
-    <link href="../css/profile.css" rel="stylesheet">
-    <link href="../css/rating.css" rel="stylesheet">
-    <link href="../css/stats.css" rel="stylesheet">
     <link href="../css/tag.css" rel="stylesheet">
-    <link href="../css/trainers.css" rel="stylesheet">
     <link href="../css/responsive.css" rel="stylesheet">
-    <link href="../css/trainer_dashboard.css" rel="stylesheet">
     <link href="../css/notifications.css" rel="stylesheet">
     <link href="../css/admin.css" rel="stylesheet">
     <script src="../js/admin.js" defer></script>

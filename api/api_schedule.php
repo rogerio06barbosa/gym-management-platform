@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../php/db.php';
+require_once __DIR__ . '/../database/db.php';
 require_once __DIR__ . '/../utils/security.php';
 
 header('Content-Type: application/json');

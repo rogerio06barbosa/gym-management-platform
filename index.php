@@ -3,7 +3,7 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once __DIR__ . '/php/db.php';
+require_once __DIR__ . '/database/db.php';
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/templates/nav.php';
 require_once __DIR__ . '/templates/footer.php';

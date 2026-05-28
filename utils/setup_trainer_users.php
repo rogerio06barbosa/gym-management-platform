@@ -1,5 +1,5 @@
 <?php
-require_once 'db.php';
+require_once '../database/db.php';
 
 $trainer_accounts = [
     ['trainer_name' => 'Gonçalo Azevedo', 'first' => 'Gonçalo',  'last' => 'Azevedo',  'email' => 'goncalo@apexgym.com'],

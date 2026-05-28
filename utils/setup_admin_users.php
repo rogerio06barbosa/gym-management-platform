@@ -1,5 +1,5 @@
 <?php
-require_once 'db.php';
+require_once '../database/db.php';
 
 $admin_accounts = [
     ['first' => 'System', 'last' => 'Admin', 'email' => 'admin@apexgym.com'],

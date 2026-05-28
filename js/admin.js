@@ -29,7 +29,7 @@ const adminModule = {
     usersData: [], 
 
     async loadUsers() {
-        const res = await fetch("api_admin.php?action=list_users");
+        const res = await fetch("../api/api_admin.php?action=list_users");
         const data = await res.json();
         this.usersData = data.users; 
 
@@ -110,7 +110,7 @@ const adminModule = {
         e.preventDefault();
         const formData = new FormData(document.getElementById("form-user"));
 
-        const res = await fetch("api_admin.php?action=save_user", {
+        const res = await fetch("../api/api_admin.php?action=save_user", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
@@ -133,7 +133,7 @@ const adminModule = {
         const formData = new FormData();
         formData.append("email", emailInput.value);
 
-        const res = await fetch("api_admin.php?action=elevate_user", {
+        const res = await fetch("../api/api_admin.php?action=elevate_user", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
@@ -152,7 +152,7 @@ const adminModule = {
         const formData = new FormData();
         formData.append("user_id", id);
 
-        const res = await fetch("api_admin.php?action=toggle_user_status", {
+        const res = await fetch("../api/api_admin.php?action=toggle_user_status", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken }, 
             body: formData  
@@ -168,7 +168,7 @@ const adminModule = {
 
     // CLASS MANAGEMENT
     async loadClasses() {
-        const res = await fetch("api_admin.php?action=list_classes");
+        const res = await fetch("../api/api_admin.php?action=list_classes");
         const data = await res.json();
         const tbody = document.querySelector("#table-classes-list tbody");
         tbody.innerHTML = "";
@@ -227,7 +227,7 @@ const adminModule = {
         const form = document.getElementById("form-class");
         const formData = new FormData(form);
 
-        await fetch("api_admin.php?action=save_class", {
+        await fetch("../api/api_admin.php?action=save_class", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
@@ -242,7 +242,7 @@ const adminModule = {
         const formData = new FormData();
         formData.append("class_id", id);
 
-        await fetch("api_admin.php?action=delete_class", {
+        await fetch("../api/api_admin.php?action=delete_class", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
@@ -252,7 +252,7 @@ const adminModule = {
 
     // EQUIPMENT MANAGEMENT
     async loadEquipment() {
-        const res = await fetch("api_admin.php?action=list_equipment");
+        const res = await fetch("../api/api_admin.php?action=list_equipment");
         const data = await res.json();
         const tbody = document.querySelector("#table-equipment-list tbody");
         tbody.innerHTML = "";
@@ -299,7 +299,7 @@ const adminModule = {
         e.preventDefault();
         const formData = new FormData(document.getElementById("form-equipment"));
 
-        await fetch("api_admin.php?action=save_equipment", {
+        await fetch("../api/api_admin.php?action=save_equipment", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
@@ -313,7 +313,7 @@ const adminModule = {
         const formData = new FormData();
         formData.append("eq_id", id);
 
-        await fetch("api_admin.php?action=delete_equipment", {
+        await fetch("../api/api_admin.php?action=delete_equipment", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData

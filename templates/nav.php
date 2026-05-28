@@ -56,11 +56,11 @@ function render_nav(Session $session, string $active = '', string $basePath = ''
           </div>
 
           <?php if (method_exists($session, 'isTrainer') && $session->isTrainer()): ?>
-            <a href="<?= $basePath ?>pages/trainer_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
+            <a href="<?= $basePath ?>pages/trainer_dashboard.php" class="btn btn-ghost">Dashboard</a>
           <?php elseif (method_exists($session, 'isAdmin') && $session->isAdmin()): ?>
-            <a href="<?= $basePath ?>php/admin_dashboard.php" class="btn btn-ghost btn-sm">Dashboard</a>
+            <a href="<?= $basePath ?>pages/admin_dashboard.php" class="btn btn-ghost">Dashboard</a>
           <?php endif; ?>
-          <a href="<?= $basePath ?>actions/logout.php" class="btn btn-ghost btn-sm">Log out</a>
+          <a href="<?= $basePath ?>actions/logout.php" class="btn btn-ghost">Log out</a>
 
         <?php else: ?>
           <a href="<?= $basePath ?>pages/login.php" class="btn btn-ghost btn-login">Log in</a>
