@@ -25,6 +25,7 @@ $trainers = $db->query("SELECT id, name FROM trainers ORDER BY name ASC")->fetch
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="<?= htmlspecialchars($session->getCsrfToken()) ?>">
     <title>Admin Dashboard — Apex Gym</title>
     <link href="../css/base.css" rel="stylesheet">
     <link href="../css/badge.css" rel="stylesheet">
