@@ -14,7 +14,12 @@ $stmt = $db->prepare("SELECT * FROM classes ORDER BY id ASC LIMIT 4");
 $stmt->execute();
 $upcoming_classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$stmt = $db->prepare("SELECT * FROM trainers ORDER BY id ASC");
+$stmt = $db->prepare("
+    SELECT t.*, u.Photo_path AS user_photo
+    FROM trainers t
+    LEFT JOIN User u ON t.user_id = u.UserId
+    ORDER BY t.id ASC
+");
 $stmt->execute();
 $trainers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -155,8 +160,16 @@ function trainer_color(int $index): string {
             ?>
             <li>
               <div class="trainer-card">
-                <div class="profile-picture <?= $color ?>">
-                  <?= htmlspecialchars($initials) ?>
+                <div class="trainer-avatar-wrap">
+                  <?php if (!empty($trainer['user_photo'])): ?>
+                    <img src="<?= htmlspecialchars($trainer['user_photo']) ?>"
+                         alt="<?= htmlspecialchars($trainer['name']) ?>"
+                         class="trainer-avatar-img">
+                  <?php else: ?>
+                    <div class="profile-picture <?= $color ?>">
+                      <?= htmlspecialchars($initials) ?>
+                    </div>
+                  <?php endif; ?>
                 </div>
                 <h3><?= htmlspecialchars($trainer['name']) ?></h3>
                 <p><?= htmlspecialchars($trainer['specialization'] ?? '') ?></p>

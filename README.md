@@ -52,4 +52,5 @@ php -S localhost:9000
 - rogerio@apexgym.com / trainer123 (Trainer)
 - joao@apexgym.com / trainer123 (Trainer)
 - jcl@apexgym.com / trainer123 (Admin)
+- admin@apexgym.com / admin123 (Admin) 
 - *(register a new account for Member)*
