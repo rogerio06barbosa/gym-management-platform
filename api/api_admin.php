@@ -56,8 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
-    $headers = getallheaders();
-    $csrfToken = $headers['X-CSRF-Token'] ?? $_POST['csrf_token'] ?? '';
+    $headers = function_exists('getallheaders') ? getallheaders() : [];
+    $csrfToken = $headers['X-CSRF-Token'] ?? $headers['x-csrf-token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? $_POST['csrf_token'] ?? '';
     
     if (empty($csrfToken) || $csrfToken !== $session->getCsrfToken()) {
         http_response_code(403);

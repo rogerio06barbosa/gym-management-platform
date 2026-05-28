@@ -9,7 +9,12 @@ $trainer_id = (int)($_GET['id'] ?? 0);
 
 if ($trainer_id <= 0) { header('Location: trainers.php'); exit; }
 
-$stmt = $db->prepare("SELECT * FROM trainers WHERE id = :id");
+$stmt = $db->prepare("
+    SELECT t.*, u.Photo_path AS user_photo
+    FROM trainers t
+    LEFT JOIN User u ON t.user_id = u.UserId
+    WHERE t.id = :id
+");
 $stmt->execute([':id' => $trainer_id]);
 $trainer = $stmt->fetch();
 if (!$trainer) { header('Location: trainers.php'); exit; }
@@ -70,7 +75,13 @@ $cat_map = [
       <div class="container">
         <a href="trainers.php" class="back-link">← All trainers</a>
         <div class="trainer-profile__header">
-          <div class="avatar avatar-xl color-a"><?= htmlspecialchars(initials($trainer['name'])) ?></div>
+          <?php if (!empty($trainer['user_photo'])): ?>
+            <img src="../<?= htmlspecialchars($trainer['user_photo']) ?>"
+                 alt="<?= htmlspecialchars($trainer['name']) ?>"
+                 class="trainer-avatar-img trainer-avatar-img--xl">
+          <?php else: ?>
+            <div class="avatar avatar-xl color-a"><?= htmlspecialchars(initials($trainer['name'])) ?></div>
+          <?php endif; ?>
           <div class="trainer-profile__meta">
             <h1 id="trainer-name"><?= htmlspecialchars($trainer['name']) ?></h1>
             <?php if (!empty($trainer['specialization'])): ?>

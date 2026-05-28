@@ -5,7 +5,12 @@ require_once __DIR__ . '/../templates/nav.php';
 require_once __DIR__ . '/../templates/footer.php';
 
 $session  = new Session();
-$trainers = $db->query("SELECT * FROM trainers ORDER BY name ASC")->fetchAll();
+$trainers = $db->query("
+    SELECT t.*, u.Photo_path AS user_photo
+    FROM trainers t
+    LEFT JOIN User u ON t.user_id = u.UserId
+    ORDER BY t.name ASC
+")->fetchAll();
 
 function initials(string $name): string {
     $words = explode(' ', trim($name));
@@ -51,7 +56,17 @@ function stars(float $r): string {
           <?php foreach ($trainers as $i => $tr): ?>
           <li>
             <div class="trainer-card">
-              <div class="avatar avatar-lg <?= avatar_color($i) ?>"><?= htmlspecialchars(initials($tr['name'])) ?></div>
+              <div class="trainer-avatar-wrap">
+                <?php if (!empty($tr['user_photo'])): ?>
+                  <img src="../<?= htmlspecialchars($tr['user_photo']) ?>"
+                       alt="<?= htmlspecialchars($tr['name']) ?>"
+                       class="trainer-avatar-img">
+                <?php else: ?>
+                  <div class="avatar avatar-lg <?= avatar_color($i) ?>">
+                    <?= htmlspecialchars(initials($tr['name'])) ?>
+                  </div>
+                <?php endif; ?>
+              </div>
               <div class="trainer-card__info">
                 <p class="trainer-card__name"><?= htmlspecialchars($tr['name']) ?></p>
                 <p class="trainer-card__spec"><?= htmlspecialchars($tr['specialization'] ?? '') ?></p>
