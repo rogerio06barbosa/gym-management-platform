@@ -12,28 +12,36 @@ if ($trainer_id <= 0) { header('Location: trainers.php'); exit; }
 $stmt = $db->prepare("
     SELECT t.*, u.Photo_path AS user_photo
     FROM trainers t
-    LEFT JOIN User u ON t.user_id = u.UserId
-    WHERE t.id = :id
+    JOIN User u ON t.user_id = u.UserId
+    WHERE t.id = :id AND u.is_active = 1
 ");
 $stmt->execute([':id' => $trainer_id]);
 $trainer = $stmt->fetch();
 if (!$trainer) { header('Location: trainers.php'); exit; }
 
 $stmt = $db->prepare("
-    SELECT * FROM classes WHERE trainer_id = :tid
+    SELECT c.*,
+           (SELECT COUNT(*) FROM class_waitlist wl WHERE wl.class_id = c.id) AS waitlist_count
+    FROM classes c
+    WHERE c.trainer_id = :tid
     ORDER BY
-        CASE day WHEN 'Mon' THEN 1 WHEN 'Tue' THEN 2 WHEN 'Wed' THEN 3
-                 WHEN 'Thu' THEN 4 WHEN 'Fri' THEN 5 WHEN 'Sat' THEN 6 WHEN 'Sun' THEN 7 END,
-        time_start ASC
+        CASE c.day WHEN 'Mon' THEN 1 WHEN 'Tue' THEN 2 WHEN 'Wed' THEN 3
+                   WHEN 'Thu' THEN 4 WHEN 'Fri' THEN 5 WHEN 'Sat' THEN 6 WHEN 'Sun' THEN 7 END,
+        c.time_start ASC
 ");
 $stmt->execute([':tid' => $trainer_id]);
 $classes = $stmt->fetchAll();
 
 $enrolled_ids = [];
+$waitlist_ids  = [];
 if ($session->isLoggedIn()) {
     $estmt = $db->prepare("SELECT class_id FROM class_enrollments WHERE user_id = :uid");
     $estmt->execute([':uid' => $session->getId()]);
     $enrolled_ids = array_column($estmt->fetchAll(), 'class_id');
+
+    $wstmt = $db->prepare("SELECT class_id FROM class_waitlist WHERE user_id = :uid");
+    $wstmt->execute([':uid' => $session->getId()]);
+    $waitlist_ids = array_column($wstmt->fetchAll(), 'class_id');
 }
 
 function initials(string $name): string {
@@ -120,11 +128,13 @@ $cat_map = [
         <?php else: ?>
         <div class="classes-grid">
           <?php foreach ($classes as $class):
-            $cat_key     = $cat_map[strtoupper($class['category'])] ?? 'default';
-            $is_full     = (int)$class['enrolled'] >= (int)$class['capacity'];
-            $is_enrolled = in_array((int)$class['id'], $enrolled_ids, true);
+            $cat_key        = $cat_map[strtoupper($class['category'])] ?? 'default';
+            $is_full        = (int)$class['enrolled'] >= (int)$class['capacity'];
+            $is_enrolled    = in_array((int)$class['id'], $enrolled_ids, true);
+            $on_waitlist    = in_array((int)$class['id'], $waitlist_ids, true);
+            $waitlist_count = (int)$class['waitlist_count'];
           ?>
-          <article class="class-card <?= $cat_key ?>-card">
+          <article class="class-card <?= $cat_key ?>-card" data-class-id="<?= (int)$class['id'] ?>">
             <img src="<?= htmlspecialchars($class['image_path']) ?>" alt="<?= htmlspecialchars($class['category']) ?> class" loading="lazy">
             <span class="tag tag-<?= $cat_key ?>"><?= htmlspecialchars($class['category']) ?></span>
             <h3 class="class-card__name"><?= htmlspecialchars($class['name']) ?></h3>
@@ -138,6 +148,7 @@ $cat_map = [
               </span>
               <?php if (!$session->isLoggedIn()): ?>
                 <a href="login.php" class="btn btn-ghost btn-sm">Log in to enroll</a>
+
               <?php elseif ($is_enrolled): ?>
                 <form action="../actions/enroll.php" method="POST">
                   <input type="hidden" name="action"     value="cancel">
@@ -145,8 +156,31 @@ $cat_map = [
                   <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
                   <button type="submit" class="btn btn-cancel btn-sm">Cancel</button>
                 </form>
+
+              <?php elseif ($on_waitlist): ?>
+                <div class="waitlist-info">
+                  <span class="waitlist-badge">Waitlisted</span>
+                  <form action="../actions/enroll.php" method="POST">
+                    <input type="hidden" name="action"     value="leave_waitlist">
+                    <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
+                    <button type="submit" class="btn btn-ghost btn-sm" style="font-size:0.7rem;">Leave</button>
+                  </form>
+                </div>
+
               <?php elseif ($is_full): ?>
-                <button type="button" class="btn btn-ghost btn-sm" disabled>Sold out</button>
+                <div class="waitlist-info">
+                  <?php if ($waitlist_count > 0): ?>
+                    <span class="waitlist-count"><?= $waitlist_count ?> waiting</span>
+                  <?php endif; ?>
+                  <form action="../actions/enroll.php" method="POST">
+                    <input type="hidden" name="action"     value="waitlist">
+                    <input type="hidden" name="class_id"   value="<?= (int)$class['id'] ?>">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($session->getCsrfToken()) ?>">
+                    <button type="submit" class="btn btn-waitlist btn-sm">Join waitlist</button>
+                  </form>
+                </div>
+
               <?php else: ?>
                 <form action="../actions/enroll.php" method="POST">
                   <input type="hidden" name="action"     value="enroll">

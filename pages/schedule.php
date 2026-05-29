@@ -12,7 +12,12 @@ $filter_trainer  = (int)($_GET['trainer']  ?? 0);
 $filter_day      = trim($_GET['day']       ?? '');
 $filter_time     = trim($_GET['time']      ?? '');
 
-$trainers = $db->query("SELECT id, name FROM trainers ORDER BY name ASC")->fetchAll();
+$trainers = $db->query("
+    SELECT t.id, t.name FROM trainers t
+    JOIN User u ON t.user_id = u.UserId
+    WHERE u.is_active = 1
+    ORDER BY t.name ASC
+")->fetchAll();
 
 $where  = [];
 $params = [];
@@ -38,7 +43,8 @@ if ($filter_time !== '') {
 }
 
 $sql = "
-    SELECT c.*, t.name AS trainer_name
+    SELECT c.*, t.name AS trainer_name,
+           (SELECT COUNT(*) FROM class_waitlist wl WHERE wl.class_id = c.id) AS waitlist_count
     FROM classes c
     LEFT JOIN trainers t ON c.trainer_id = t.id"
     . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . "
@@ -153,11 +159,9 @@ $cat_map = [
             $is_enrolled  = in_array((int)$class['id'], $enrolled_ids, true);
             $on_waitlist  = in_array((int)$class['id'], $waitlist_ids, true);
 
-            $wq = $db->prepare("SELECT COUNT(*) FROM class_waitlist WHERE class_id = ?");
-            $wq->execute([$class['id']]);
-            $waitlist_count = (int)$wq->fetchColumn();
+            $waitlist_count = (int)$class['waitlist_count'];
           ?>
-          <article class="class-card <?= $cat_key ?>-card">
+          <article class="class-card <?= $cat_key ?>-card" data-class-id="<?= (int)$class['id'] ?>">
             <img src="<?= htmlspecialchars($class['image_path']) ?>"
                  alt="<?= htmlspecialchars($class['category']) ?> class" loading="lazy">
             <span class="tag tag-<?= $cat_key ?>"><?= htmlspecialchars($class['category']) ?></span>
@@ -230,5 +234,6 @@ $cat_map = [
 
   <?php render_footer('../'); ?>
   <?php render_toasts($session); ?>
+  <script src="../js/schedule_live.js" defer></script>
 </body>
 </html>

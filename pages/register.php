@@ -17,7 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password        = $_POST['password']            ?? '';
     $confirmPassword = $_POST['confirm_password']     ?? '';
 
-    if ($password !== $confirmPassword) {
+    if (empty($firstName) || empty($lastName) || empty($username) || empty($email)) {
+        $error = "Please fill in all the fields.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $error = "Please enter a valid email address.";
+    } elseif (strlen($password) < 8) {
+        $error = "Password must be at least 8 characters.";
+    } elseif ($password !== $confirmPassword) {
         $error = "The passwords don't match. Please try again.";
     } else {
         $userData = [
@@ -26,8 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'username'  => $username,
             'email'     => $email,
         ];
-        
-        if (User::registerUser($db, $userData, $password)) {   
+
+        if (User::registerUser($db, $userData, $password)) {
             $session->addMessage('success', 'Account created! Please log in.');
             header('Location: login.php');
             exit;

@@ -6,11 +6,11 @@ require_once __DIR__ . '/../utils/security.php';
 $session = new Session();
 
 if (!$session->isLoggedIn()) { header('Location: login.php'); exit; }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: schedule.php'); exit; }
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Location: ../pages/schedule.php'); exit; }
 
 if (!verify_csrf($session)) {
     $session->addMessage('error', 'Invalid request.');
-    header('Location: schedule.php'); exit;
+    header('Location: ../pages/schedule.php'); exit;
 }
 
 $action   = sanitize_string($_POST['action'] ?? '');
@@ -18,7 +18,7 @@ $class_id = sanitize_int($_POST['class_id'] ?? 0);
 $user_id  = $session->getId();
 
 if ($class_id <= 0 || !in_array($action, ['enroll', 'cancel', 'waitlist', 'leave_waitlist'], true)) {
-    header('Location: schedule.php'); exit;
+    header('Location: ../pages/schedule.php'); exit;
 }
 
 function promote_from_waitlist(PDO $db, int $class_id): void {
@@ -51,6 +51,24 @@ try {
         $class = $stmt->fetch();
         if (!$class) throw new Exception("Class not found.");
         if ((int)$class['enrolled'] >= (int)$class['capacity']) throw new Exception("This class is full. Join the waitlist instead.");
+
+        $planStmt = $db->prepare("
+            SELECT mp.max_classes_per_week
+            FROM user_memberships um
+            JOIN membership_plans mp ON um.plan_id = mp.id
+            WHERE um.user_id = ?
+        ");
+        $planStmt->execute([$user_id]);
+        $plan = $planStmt->fetch();
+        $max_per_week = $plan ? (int)$plan['max_classes_per_week'] : 2;
+
+        $weekCountStmt = $db->prepare("SELECT COUNT(*) FROM class_enrollments WHERE user_id = ?");
+        $weekCountStmt->execute([$user_id]);
+        $enrolled_count = (int)$weekCountStmt->fetchColumn();
+
+        if ($max_per_week < 999 && $enrolled_count >= $max_per_week) {
+            throw new Exception("Your membership plan allows a maximum of {$max_per_week} class" . ($max_per_week === 1 ? '' : 'es') . " per week. Upgrade your plan to enroll in more.");
+        }
 
         $db->prepare("INSERT INTO class_enrollments (user_id, class_id) VALUES (:u, :c)")->execute([':u' => $user_id, ':c' => $class_id]);
         $db->prepare("UPDATE classes SET enrolled = enrolled + 1 WHERE id = :id")->execute([':id' => $class_id]);
@@ -117,5 +135,5 @@ try {
     $session->addMessage('error', $e->getMessage());
 }
 
-header('Location: schedule.php');
+header('Location: ../pages/schedule.php');
 exit;

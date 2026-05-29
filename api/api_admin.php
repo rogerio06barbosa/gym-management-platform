@@ -108,7 +108,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $db->beginTransaction();
 
             if ($user_id > 0) {
-                // UPDATE ACCOUNT
                 if (!empty($password)) {
                     $hash = password_hash($password, PASSWORD_DEFAULT);
                     $stmt = $db->prepare("UPDATE User SET FirstName=?, LastName=?, Email=?, Username=?, Password=? WHERE UserId=?");
@@ -118,7 +117,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute([$first_name, $last_name, $email, $username, $user_id]);
                 }
             } else {
-                // CREATE NEW ACCOUNT
                 if (empty($password)) {
                     throw new Exception("Password is required for new accounts.");
                 }
@@ -128,19 +126,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $user_id = $db->lastInsertId();
             }
 
-            // MANAGE TRAINER STATUS
+            $full_name = trim($first_name . ' ' . $last_name);
             if ($is_trainer) {
                 $chk = $db->prepare("SELECT id FROM trainers WHERE user_id = ?");
                 $chk->execute([$user_id]);
                 if (!$chk->fetch()) {
                     $ins = $db->prepare("INSERT INTO trainers (user_id, name) VALUES (?, ?)");
-                    $ins->execute([$user_id, $first_name . ' ' . $last_name]);
+                    $ins->execute([$user_id, $full_name]);
+                } else {
+                    $db->prepare("UPDATE trainers SET name = ? WHERE user_id = ?")
+                       ->execute([$full_name, $user_id]);
                 }
             } else {
                 $db->prepare("DELETE FROM trainers WHERE user_id = ?")->execute([$user_id]);
             }
 
-            // MANAGE ADMIN STATUS
             if ($is_admin) {
                 $chkAdmin = $db->prepare("SELECT id FROM admins WHERE user_id = ?");
                 $chkAdmin->execute([$user_id]);
@@ -175,19 +175,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $trainer_id = sanitize_int($_POST['trainer_id'] ?? 0) ?: null;
         $capacity   = sanitize_int($_POST['capacity'] ?? 10);
 
+        $category_images = [
+            'YOGA'     => '../content/images/yoga.jpg',
+            'HIIT'     => '../content/images/hiit.jpg',
+            'SPINNING' => '../content/images/spinning.jpg',
+            'PILATES'  => '../content/images/pilates.jpeg',
+            'BOXING'   => '../content/images/boxing.jpeg',
+            'CROSSFIT' => '../content/images/crossfit.jpg',
+        ];
+        $image_path = $category_images[$category] ?? '../content/images/logo2_nobg.png';
+
         if ($class_id > 0) {
             $stmt = $db->prepare("
-                UPDATE classes 
-                SET name = ?, category = ?, day = ?, time_start = ?, time_end = ?, location = ?, capacity = ?, trainer_id = ?
+                UPDATE classes
+                SET name = ?, category = ?, day = ?, time_start = ?, time_end = ?, location = ?, capacity = ?, trainer_id = ?, image_path = ?
                 WHERE id = ?
             ");
-            $stmt->execute([$name, $category, $day, $time_start, $time_end, $location, $capacity, $trainer_id, $class_id]);
+            $stmt->execute([$name, $category, $day, $time_start, $time_end, $location, $capacity, $trainer_id, $image_path, $class_id]);
         } else {
             $stmt = $db->prepare("
                 INSERT INTO classes (name, category, day, time_start, time_end, location, capacity, trainer_id, image_path)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, '../content/images/logo2_nobg.png')
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ");
-            $stmt->execute([$name, $category, $day, $time_start, $time_end, $location, $capacity, $trainer_id]);
+            $stmt->execute([$name, $category, $day, $time_start, $time_end, $location, $capacity, $trainer_id, $image_path]);
         }
 
         echo json_encode(['success' => true]);

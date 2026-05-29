@@ -13,7 +13,6 @@ $user_id  = $session->getId();
 
 if ($class_id <= 0) { header('Location: profile.php'); exit; }
 
-// Check user is enrolled
 $check = $db->prepare("SELECT 1 FROM class_enrollments WHERE user_id = :u AND class_id = :c");
 $check->execute([':u' => $user_id, ':c' => $class_id]);
 if (!$check->fetch()) {
@@ -21,13 +20,11 @@ if (!$check->fetch()) {
     header('Location: profile.php'); exit;
 }
 
-// Fetch class info
 $stmt = $db->prepare("SELECT * FROM classes WHERE id = :id");
 $stmt->execute([':id' => $class_id]);
 $class = $stmt->fetch();
 if (!$class) { header('Location: profile.php'); exit; }
 
-// Fetch existing review
 $stmt = $db->prepare("SELECT * FROM reviews WHERE user_id = :u AND class_id = :c");
 $stmt->execute([':u' => $user_id, ':c' => $class_id]);
 $existing = $stmt->fetch();
@@ -55,6 +52,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                ->execute([$user_id, $class_id, $rating, $comment]);
             $session->addMessage('success', 'Review submitted!');
         }
+
+        if (!empty($class['trainer_id'])) {
+            $db->prepare("
+                UPDATE trainers
+                SET rating = (
+                    SELECT ROUND(AVG(r.rating), 1)
+                    FROM reviews r
+                    JOIN classes c ON r.class_id = c.id
+                    WHERE c.trainer_id = ?
+                )
+                WHERE id = ?
+            ")->execute([$class['trainer_id'], $class['trainer_id']]);
+        }
+
         header('Location: profile.php'); exit;
     }
 }

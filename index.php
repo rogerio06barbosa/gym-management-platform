@@ -1,8 +1,4 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL);
-
 require_once __DIR__ . '/database/db.php';
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/templates/nav.php';
@@ -17,14 +13,15 @@ $upcoming_classes = $stmt->fetchAll(PDO::FETCH_ASSOC);
 $stmt = $db->prepare("
     SELECT t.*, u.Photo_path AS user_photo
     FROM trainers t
-    LEFT JOIN User u ON t.user_id = u.UserId
+    JOIN User u ON t.user_id = u.UserId
+    WHERE u.is_active = 1
     ORDER BY t.id ASC
 ");
 $stmt->execute();
 $trainers = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $total_classes = $db->query("SELECT COUNT(*) FROM classes")->fetchColumn();
-$total_trainers = $db->query("SELECT COUNT(*) FROM trainers")->fetchColumn();
+$total_trainers = $db->query("SELECT COUNT(*) FROM trainers t JOIN User u ON t.user_id = u.UserId WHERE u.is_active = 1")->fetchColumn();
 $total_equipment = $db->query("SELECT COUNT(*) FROM equipment WHERE status = 'available'")->fetchColumn();
 
 function category_class(string $category): string {

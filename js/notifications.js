@@ -48,10 +48,22 @@
     } catch (err) {}
   }
 
+  function positionDropdown() {
+    if (window.innerWidth <= 480) return;
+    if (window.innerWidth <= 768) {
+      const rect = bell.getBoundingClientRect();
+      dropdown.style.top  = (rect.bottom + 12) + 'px';
+      dropdown.style.right = (window.innerWidth - rect.right) + 'px';
+      dropdown.style.left  = 'auto';
+    } else {
+      dropdown.style.top = dropdown.style.right = dropdown.style.left = '';
+    }
+  }
+
   bell.addEventListener('click', e => {
     e.stopPropagation();
     const open = dropdown.classList.toggle('notif-open');
-    if (open) fetchNotifications();
+    if (open) { positionDropdown(); fetchNotifications(); }
   });
 
   document.addEventListener('click', () => dropdown.classList.remove('notif-open'));

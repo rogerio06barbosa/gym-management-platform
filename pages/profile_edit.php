@@ -136,24 +136,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        // Update user properties
         $user->firstName = $firstName;
         $user->lastName = $lastName;
         $user->email = $email;
         $user->username = $username;
         $user->photo = $photoPath;
 
-        // Save base details and photo
         $user->save($db);
 
-        // Update password if changed
         if (!empty($password)) {
             $user->changePassword($db, $password);
         }
 
-        // Update name in session
-        $session->setName($user->name());
+        if ($session->isTrainer()) {
+            $db->prepare("UPDATE trainers SET name = ? WHERE user_id = ?")
+               ->execute([$user->name(), $user->id]);
+        }
 
+        $session->setName($user->name());
         $session->setPhoto($user->photo);
 
         $session->addMessage('success', 'Profile updated successfully.');

@@ -8,7 +8,8 @@ $session  = new Session();
 $trainers = $db->query("
     SELECT t.*, u.Photo_path AS user_photo
     FROM trainers t
-    LEFT JOIN User u ON t.user_id = u.UserId
+    JOIN User u ON t.user_id = u.UserId
+    WHERE u.is_active = 1
     ORDER BY t.name ASC
 ")->fetchAll();
 

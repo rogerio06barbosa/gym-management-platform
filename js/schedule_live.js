@@ -1,5 +1,5 @@
 (function () {
-  const apiBase = document.querySelector('meta[name="api-base"]')?.content ?? '../php/';
+  const apiBase = window.API_BASE ?? '../api/';
 
   async function refreshSchedule() {
     const params = new URLSearchParams(window.location.search);
@@ -15,10 +15,13 @@
         const cap = card.querySelector('.class-card__capacity');
         if (cap) cap.textContent = cls.enrolled + ' / ' + cls.capacity + ' spots';
 
-        const enroll = card.querySelector('.btn-enroll-form button');
-        if (enroll && cls.enrolled >= cls.capacity && !enroll.disabled) {
-          enroll.textContent = 'Sold out';
-          enroll.disabled = true;
+        if (cls.enrolled >= cls.capacity) {
+          card.querySelector('.class-card__capacity')?.classList.add('capacity-full');
+          const enrollBtn = card.querySelector('form:has([name="action"][value="enroll"]) button[type="submit"]');
+          if (enrollBtn && !enrollBtn.disabled) {
+            enrollBtn.textContent = 'Sold out';
+            enrollBtn.disabled = true;
+          }
         }
       });
     } catch (err) {
@@ -26,6 +29,6 @@
   }
 
   if (document.querySelector('.classes-grid')) {
-    setInterval(refreshSchedule, 60000);
+    setInterval(refreshSchedule, 30000);
   }
 })();

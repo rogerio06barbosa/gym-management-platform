@@ -126,26 +126,6 @@ const adminModule = {
         }
     },
 
-    async elevateUser() {
-        const emailInput = document.getElementById("search-user-email");
-        if (!emailInput.value.trim()) return;
-
-        const formData = new FormData();
-        formData.append("email", emailInput.value);
-
-        const res = await fetch("../api/api_admin.php?action=elevate_user", {
-            method: "POST",
-            headers: { "X-CSRF-Token": this.csrfToken },
-            body: formData
-        });
-        const data = await res.json();
-        alert(data.message);
-        if (data.success) {
-            emailInput.value = "";
-            this.loadUsers();
-        }
-    },
-
     async toggleUserStatus(id) {
         if (!confirm("Are you sure you want to change the access status of this account?")) return;
 
@@ -227,14 +207,19 @@ const adminModule = {
         const form = document.getElementById("form-class");
         const formData = new FormData(form);
 
-        await fetch("../api/api_admin.php?action=save_class", {
+        const res = await fetch("../api/api_admin.php?action=save_class", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
         });
+        const data = await res.json();
 
-        this.closeModals();
-        this.loadClasses();
+        if (res.ok && data.success) {
+            this.closeModals();
+            this.loadClasses();
+        } else {
+            alert(data.error || "Error saving class.");
+        }
     },
 
     async deleteClass(id) {
@@ -274,38 +259,43 @@ const adminModule = {
     },
 
     openEquipmentModal: function(eqData = null) {
-    const modal = document.getElementById('modal-equipment');
-    const form = document.getElementById('form-equipment');
+        const modal = document.getElementById('modal-equipment');
+        const form = document.getElementById('form-equipment');
 
-    form.reset();
+        form.reset();
 
-    if (eqData) {
-        document.getElementById('input-eq-id').value = eqData.id;
-        document.getElementById('input-eq-name').value = eqData.name;
-        
-        const statusRadio = document.querySelector(`input[name="status"][value="${eqData.status}"]`);
-        if (statusRadio) statusRadio.checked = true;
-        
-    } else {
-        document.getElementById('input-eq-id').value = '';
-        document.getElementById('input-eq-avail').checked = true;
-    }
+        if (eqData) {
+            document.getElementById('input-eq-id').value = eqData.id;
+            document.getElementById('input-eq-name').value = eqData.name;
 
-    modal.classList.add('active'); 
-    modal.setAttribute('aria-hidden', 'false');
-},
+            const statusRadio = document.querySelector(`input[name="status"][value="${eqData.status}"]`);
+            if (statusRadio) statusRadio.checked = true;
+        } else {
+            document.getElementById('input-eq-id').value = '';
+            document.getElementById('input-eq-avail').checked = true;
+        }
+
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+    },
 
     async saveEquipment(e) {
         e.preventDefault();
         const formData = new FormData(document.getElementById("form-equipment"));
 
-        await fetch("../api/api_admin.php?action=save_equipment", {
+        const res = await fetch("../api/api_admin.php?action=save_equipment", {
             method: "POST",
             headers: { "X-CSRF-Token": this.csrfToken },
             body: formData
         });
-        this.closeModals();
-        this.loadEquipment();
+        const data = await res.json();
+
+        if (res.ok && data.success) {
+            this.closeModals();
+            this.loadEquipment();
+        } else {
+            alert(data.error || "Error saving equipment.");
+        }
     },
 
     async deleteEquipment(id) {
