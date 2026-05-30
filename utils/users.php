@@ -112,6 +112,13 @@ class User {
     }
 
     public static function registerUser(PDO $db, array $userData, string $rawPassword): bool {
+        // Prevent duplicate emails case-insensitively
+        $stmtEmail = $db->prepare('SELECT UserId FROM User WHERE lower(Email) = ?');
+        $stmtEmail->execute([strtolower($userData['email'])]);
+        if ($stmtEmail->fetch() !== false) {
+            return false;
+        }
+
         $hash = password_hash($rawPassword, PASSWORD_DEFAULT);
         $stmt = $db->prepare('INSERT INTO User (FirstName, LastName, Username, Email, Password) VALUES (?, ?, ?, ?, ?)');
         try {
