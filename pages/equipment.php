@@ -6,6 +6,14 @@ require_once __DIR__ . '/../templates/footer.php';
 
 $session = new Session();
 
+if (!$session->isLoggedIn()) {
+    $session->addMessage('error', 'Please log in to view the equipment page.');
+    header('Location: login.php');
+    exit;
+}
+
+$user_id = $session->getId();
+
 $status_filter = $_GET['status'] ?? 'all';
 $parameters    = [];
 $query         = "SELECT * FROM equipment";
@@ -15,6 +23,21 @@ if ($status_filter !== 'all') {
     $parameters[':status'] = $status_filter;
 }
 $query .= " ORDER BY status ASC, name ASC";
+
+$planStmt = $db->prepare("
+    SELECT mp.name 
+    FROM user_memberships um
+    JOIN membership_plans mp ON um.plan_id = mp.id
+    WHERE um.user_id = ?
+");
+$planStmt->execute([$user_id]);
+$plan = $planStmt->fetch();
+
+if (!$plan || $plan['name'] === 'Free') {
+    $session->addMessage('error', 'Your plan does not allow access to the Equipment page. Please upgrade your membership.');
+    header('Location: membership.php');
+    exit;
+}
 
 $stmt = $db->prepare($query);
 $stmt->execute($parameters);

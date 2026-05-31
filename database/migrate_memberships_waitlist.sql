@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS membership_plans;
+
 CREATE TABLE IF NOT EXISTS membership_plans (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -8,9 +10,9 @@ CREATE TABLE IF NOT EXISTS membership_plans (
 );
 
 INSERT OR IGNORE INTO membership_plans (id, name, price, description, max_classes_per_week, features) VALUES
-(1, 'Free',    0.00,  'Basic access to the gym.',         2,   'Access to 2 classes/week|Equipment viewing'),
-(2, 'Basic',   9.99,  'Great for casual gym-goers.',      5,   'Access to 5 classes/week|Equipment viewing|Class cancellation'),
-(3, 'Premium', 24.99, 'Full access to everything.',       999, 'Unlimited classes|Priority enrollment|Waitlist access|Equipment reservation|Personal trainer profiles');
+(1, 'Free',    0.00,  'Basic access to the gym.',         2,   'Access to 2 classes/week'),
+(2, 'Basic',   9.99,  'Great for casual gym-goers.',      5,   'Access to 5 classes/week|Equipment viewing'),
+(3, 'Premium', 24.99, 'Full access to everything.',       999, 'Unlimited classes|Waitlist access|Equipment viewing');
 
 CREATE TABLE IF NOT EXISTS user_memberships (
     id INTEGER PRIMARY KEY AUTOINCREMENT,

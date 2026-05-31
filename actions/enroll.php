@@ -100,6 +100,19 @@ try {
         $session->addMessage('success', 'Enrollment cancelled.');
 
     } elseif ($action === 'waitlist') {
+        $planStmt = $db->prepare("
+            SELECT mp.name 
+            FROM user_memberships um
+            JOIN membership_plans mp ON um.plan_id = mp.id
+            WHERE um.user_id = ?
+        ");
+        $planStmt->execute([$user_id]);
+        $plan = $planStmt->fetch();
+
+        if (!$plan || $plan['name'] !== 'Premium') {
+            throw new Exception("Waitlist access requires a Premium plan. Please upgrade your membership to join.");
+        }
+
         $stmt = $db->prepare("SELECT enrolled, capacity, name FROM classes WHERE id = :id");
         $stmt->execute([':id' => $class_id]);
         $class = $stmt->fetch();
