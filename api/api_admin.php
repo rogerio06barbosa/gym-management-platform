@@ -213,17 +213,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($action === 'save_equipment') {
-        $eq_id  = sanitize_int($_POST['eq_id'] ?? 0);
-        $name   = sanitize_string($_POST['name'] ?? '');
-        $status = sanitize_string($_POST['status'] ?? 'available');
+        $eq_id          = sanitize_int($_POST['eq_id'] ?? 0);
+        $machine_number = sanitize_string($_POST['machine_number'] ?? ''); 
+        $name           = sanitize_string($_POST['name'] ?? '');
+        $status         = sanitize_string($_POST['status'] ?? 'available');
+        $image_file     = sanitize_string($_POST['image_path'] ?? 'logo2_nobg.png');   
+        $image_path = (strpos($image_file, '../') === 0) ? $image_file : '../content/images/' . $image_file;
 
-        if ($eq_id > 0) {
-            $db->prepare("UPDATE equipment SET name = ?, status = ? WHERE id = ?")->execute([$name, $status, $eq_id]);
-        } else {
-            $db->prepare("INSERT INTO equipment (name, status, image_path) VALUES (?, ?, '../content/images/logo2_nobg.png')")->execute([$name, $status]);
+       try {
+            if ($eq_id > 0) {
+                $stmt = $db->prepare("UPDATE equipment SET machine_number = ?, name = ?, status = ?, image_path = ? WHERE id = ?");
+                $stmt->execute([$machine_number, $name, $status, $image_path, $eq_id]);
+            } else {
+                $stmt = $db->prepare("INSERT INTO equipment (machine_number, name, status, image_path) VALUES (?, ?, ?, ?)");
+                $stmt->execute([$machine_number, $name, $status, $image_path]);
+            }
+            
+            echo json_encode(['success' => true]);
+            exit;
+            
+        } catch (PDOException $e) {
+            if (strpos($e->getMessage(), 'UNIQUE constraint failed') !== false || $e->getCode() == 23000) {
+                http_response_code(400);
+                echo json_encode(['error' => 'Already exist an equipment with this number.']);
+                exit;
+            }
+            
+            http_response_code(500);
+            echo json_encode(['error' => 'Database error. Contact admin.']);
+            exit;
         }
-        echo json_encode(['success' => true]);
-        exit;
     }
 
     if ($action === 'delete_equipment') {

@@ -110,7 +110,27 @@
     padding: 2rem;
     border-radius: 8px;
     width: 100%; max-width: 550px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);   
+    max-height: 85vh; 
+    overflow-y: auto; 
+    box-sizing: border-box;
+}
+
+.modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: #111;
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 3px;
+}
+
+.modal-content::-webkit-scrollbar-thumb:hover {
+    background: #a38754;
 }
 
 .modal-content label:not(.role-card) {
@@ -232,8 +252,7 @@
     .modal-content {
         padding: 1.25rem;
         margin: 0 0.75rem;
-        max-height: 90vh;
-        overflow-y: auto;
+        max-height: 90vh; 
     }
 
     .form-row {

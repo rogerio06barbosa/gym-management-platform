@@ -180,6 +180,7 @@ $trainers = $db->query("SELECT id, name FROM trainers ORDER BY name ASC")->fetch
                     </label>
                     <label>Capacity
                         <input type="number" name="capacity" id="input-class-capacity" min="1" required>
+                        <span id="class-enrolled-help" class="form-help" style="display: block; margin-top: 0.25rem; color: #888;"></span>
                     </label>
                 </div>
 
@@ -213,19 +214,37 @@ $trainers = $db->query("SELECT id, name FROM trainers ORDER BY name ASC")->fetch
         </div>
     </div>
 
-    <div id="modal-equipment" class="admin-modal" role="dialog" aria-hidden="true">
+   <div id="modal-equipment" class="admin-modal" role="dialog" aria-hidden="true">
         <div class="modal-content">
             <header class="modal-header">
                 <h3>Equipment Management</h3>
                 <button type="button" onclick="adminModule.closeModals()" class="close-btn">&times;</button>
             </header>
-            <form id="form-equipment" onsubmit="adminModule.saveEquipment(event)">
+            
+            <form id="form-equipment" onsubmit="adminModule.saveEquipment(event)" enctype="multipart/form-data">
                 <input type="hidden" name="eq_id" id="input-eq-id">
+                <input type="hidden" name="image_path" id="input-eq-photo-hidden">
                 
-                <label>Equipment / Machine Name
-                    <input type="text" name="name" id="input-eq-name" required>
-                </label>
-                
+                <div class="form-row" style="display: flex; gap: 1rem;">
+                    <div style="flex: 1;">
+                        <label>Machine Number
+                            <input type="number" name="machine_number" id="input-eq-number" min="1" required>
+                        </label>
+                    </div>
+                    <div style="flex: 2;">
+                        <label>Equipment Type
+                            <select name="name" id="input-eq-name" required>
+                                <option value="" disabled selected>Select equipment...</option>
+                                <option value="Treadmill">Treadmill</option>
+                                <option value="Cable Machine">Cable Machine</option>
+                                <option value="Bike">Bike</option>
+                                <option value="Weight Bench">Weight Bench</option>
+                                <option value="Rowing Machine">Rowing Machine</option>
+                                </select>
+                        </label>
+                    </div>
+                </div>
+
                 <div class="form-group" style="margin-top: 1rem; margin-bottom: 1.5rem;">
                     <label>Operational Status</label>
                     <div class="role-selector" style="display: flex; gap: 1rem;">

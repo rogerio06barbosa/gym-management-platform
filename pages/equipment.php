@@ -76,13 +76,15 @@ function format_status(string $status): string {
         <?php else: ?>
           <div class="equipment-grid">
             <?php foreach ($equipment_list as $eq):
-              $image_src  = !empty($eq['image_path']) ? $eq['image_path'] : '../content/images/logo2_nobg.png';
+              $image_file = !empty($eq['image_path']) ? $eq['image_path'] : 'logo2_nobg.png';
+              $image_src = (strpos($image_file, '../') === 0) ? $image_file : '../content/images/' . $image_file;
               $light_icon = $eq['status'] === 'available' ? 'green_light.png' : 'red_light.png';
             ?>
             <article class="equipment-card">
               <img src="<?= htmlspecialchars($image_src) ?>" alt="<?= htmlspecialchars($eq['name']) ?>">
               <div class="equipment-card__content">
-                <h3><?= htmlspecialchars($eq['name']) ?></h3>
+                <h3>#<?= htmlspecialchars($eq['machine_number'] ?? '?') ?> - <?= htmlspecialchars($eq['name']) ?></h3>
+                
                 <span class="badge badge-<?= htmlspecialchars($eq['status']) ?>">
                   <img src="../content/images/<?= $light_icon ?>" alt="" class="status-light-icon">
                   <?= format_status($eq['status']) ?>

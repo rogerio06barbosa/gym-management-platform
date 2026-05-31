@@ -13,6 +13,7 @@ const adminModule = {
         this.loadUsers();
         this.loadClasses();
         this.loadEquipment();
+        this.setupEquipment(); 
     },
 
     setupTabs() {
@@ -171,12 +172,15 @@ const adminModule = {
         });
     },
 
-    openClassModal: function(classData = null) {
+   openClassModal: function(classData = null) {
         const modal = document.getElementById('modal-class');
         const form = document.getElementById('form-class');
         const title = document.getElementById('class-modal-title');
 
         form.reset(); 
+
+        const capacityInput = document.getElementById('input-class-capacity');
+        const enrolledHelp = document.getElementById('class-enrolled-help');
 
         if (classData) {
             title.textContent = 'Edit Class';
@@ -187,15 +191,34 @@ const adminModule = {
             if (categoryRadio) categoryRadio.checked = true;
 
             document.getElementById('input-class-day').value = classData.day;
-            document.getElementById('input-class-capacity').value = classData.capacity;
+            capacityInput.value = classData.capacity;
             document.getElementById('input-class-start').value = classData.time_start;
             document.getElementById('input-class-end').value = classData.time_end;
             document.getElementById('input-class-location').value = classData.location;
             document.getElementById('input-class-trainer').value = classData.trainer_id || '';
+    
+            const currentEnrolled = classData.enrolled || 0; 
+            
+            if (currentEnrolled > 0) {
+                capacityInput.min = currentEnrolled;
+                if (enrolledHelp) {
+                    enrolledHelp.textContent = `${currentEnrolled} member(s) currently enrolled.`;
+                    enrolledHelp.style.color = '#a38754';
+                }
+            } else {
+                capacityInput.min = 1;
+                if (enrolledHelp) {
+                    enrolledHelp.textContent = "No members enrolled yet.";
+                    enrolledHelp.style.color = '#666';
+                }
+            }
         } else {
             title.textContent = 'Create Class';
             document.getElementById('input-class-id').value = '';
             document.getElementById('cat-yoga').checked = true; 
+            
+            capacityInput.min = 1;
+            if (enrolledHelp) enrolledHelp.textContent = '';
         }
 
         modal.classList.add('active'); 
@@ -204,6 +227,32 @@ const adminModule = {
 
     async saveClass(e) {
         e.preventDefault();
+        
+        const startInput = document.getElementById('input-class-start').value;
+        const endInput = document.getElementById('input-class-end').value;
+        const capacityInput = document.getElementById('input-class-capacity');
+
+        if (startInput && endInput) {
+            const [startHours, startMinutes] = startInput.split(':').map(Number);
+            const [endHours, endMinutes] = endInput.split(':').map(Number);
+            
+            const totalStartMinutes = (startHours * 60) + startMinutes;
+            const totalEndMinutes = (endHours * 60) + endMinutes;
+            
+            if (totalEndMinutes <= totalStartMinutes) {
+                alert("Error: End time must be strictly after the start time.");
+                return; 
+            }
+        }
+
+        const chosenCapacity = parseInt(capacityInput.value, 10);
+        const minRequired = parseInt(capacityInput.min, 10);
+        
+        if (chosenCapacity < minRequired) {
+            alert(`Error: Capacity cannot be less than the current enrolled members (${minRequired}).`);
+            return;
+        }
+
         const form = document.getElementById("form-class");
         const formData = new FormData(form);
 
@@ -244,10 +293,11 @@ const adminModule = {
 
         data.equipment.forEach(eq => {
             const statusTag = eq.status === 'available' ? '<span class="tag tag-yoga">Available</span>' : '<span class="tag tag-hiit">Maintenance</span>';
+            
             tbody.innerHTML += `
                 <tr>
                     <td>${eq.id}</td>
-                    <td>${eq.name}</td>
+                    <td><strong>#${eq.machine_number || '?'}</strong> - ${eq.name}</td>
                     <td>${statusTag}</td>
                     <td>
                         <button class="btn btn-ghost btn-sm" onclick='adminModule.openEquipmentModal(${JSON.stringify(eq)})'>Status</button>
@@ -261,18 +311,43 @@ const adminModule = {
     openEquipmentModal: function(eqData = null) {
         const modal = document.getElementById('modal-equipment');
         const form = document.getElementById('form-equipment');
+        const eqHiddenPhoto = document.getElementById('input-eq-photo-hidden');
+        const eqSelect = document.getElementById('input-eq-name');
+
+        const equipmentImages = {
+            'Treadmill': 'treadmill.jpg',
+            'Cable Machine': 'cable_machine.jpg',
+            'Bike': 'bike.jpg',
+            'Weight Bench': 'weight_bench.jpg',
+            'Rowing Machine': 'rowing_machine.jpg'
+        };
 
         form.reset();
 
         if (eqData) {
             document.getElementById('input-eq-id').value = eqData.id;
-            document.getElementById('input-eq-name').value = eqData.name;
+            
+            if (eqData.machine_number) {
+                document.getElementById('input-eq-number').value = eqData.machine_number;
+            }
+            
+            eqSelect.value = eqData.name;
+
+            if (equipmentImages[eqData.name] && eqHiddenPhoto) {
+                eqHiddenPhoto.value = equipmentImages[eqData.name];
+            } else if (eqHiddenPhoto && eqData.image_path) {
+                eqHiddenPhoto.value = eqData.image_path.split('/').pop();
+            }
 
             const statusRadio = document.querySelector(`input[name="status"][value="${eqData.status}"]`);
             if (statusRadio) statusRadio.checked = true;
         } else {
             document.getElementById('input-eq-id').value = '';
             document.getElementById('input-eq-avail').checked = true;
+            
+            if (eqHiddenPhoto && eqSelect) {
+                eqHiddenPhoto.value = equipmentImages[eqSelect.value] || 'logo2_nobg.png'; 
+            } 
         }
 
         modal.classList.add('active');
@@ -281,7 +356,8 @@ const adminModule = {
 
     async saveEquipment(e) {
         e.preventDefault();
-        const formData = new FormData(document.getElementById("form-equipment"));
+        const form = document.getElementById("form-equipment");
+        const formData = new FormData(form);
 
         const res = await fetch("../api/api_admin.php?action=save_equipment", {
             method: "POST",
@@ -292,12 +368,12 @@ const adminModule = {
 
         if (res.ok && data.success) {
             this.closeModals();
-            this.loadEquipment();
+            this.loadEquipment(); 
         } else {
-            alert(data.error || "Error saving equipment.");
+            alert(data.error || "Error occurred saving the equipment.");
         }
     },
-
+    
     async deleteEquipment(id) {
         if (!confirm("Remove item from grid mapping database?")) return;
         const formData = new FormData();
@@ -313,5 +389,29 @@ const adminModule = {
 
     closeModals() {
         document.querySelectorAll(".admin-modal").forEach(m => m.classList.remove("active"));
+    },
+
+    setupEquipment() { 
+        const eqSelect = document.getElementById('input-eq-name');
+        const eqHiddenPhoto = document.getElementById('input-eq-photo-hidden');
+
+        const equipmentImages = {
+            'Treadmill': 'treadmill.jpg',
+            'Cable Machine': 'cable_machine.jpg',
+            'Bike': 'bike.jpg',
+            'Weight Bench': 'weight_bench.jpg',
+            'Rowing Machine': 'rowing_machine.jpg'
+        };
+
+        if (eqSelect && eqHiddenPhoto) {
+            eqSelect.addEventListener('change', function() {
+                const selectedEq = this.value;
+                if (equipmentImages[selectedEq]) {
+                    eqHiddenPhoto.value = equipmentImages[selectedEq];
+                } else {
+                    eqHiddenPhoto.value = 'logo2_nobg.png';
+                }
+            });
+        }
     }
 };
