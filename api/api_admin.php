@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../database/db.php';
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../utils/security.php';
+require_once __DIR__ . '/../utils/users.php';
 
 header('Content-Type: application/json');
 
@@ -98,10 +99,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode(['error' => 'Please fill in all required fields.']);
             exit;
         }
-
         if (!$is_member && (!$is_trainer && !$is_admin)) {
             echo json_encode(['error' => 'You must assign at least one system role to the user.']);
             exit;
+        }
+
+        // Prevent duplicate emails case-insensitively
+        if ($user_id > 0) {
+            if (User::emailExistsForOther($db, $email, $user_id)) {
+                echo json_encode(['error' => 'This email is already registered to another account.']);
+                exit;
+            }
+        } else {
+            $stmtEmail = $db->prepare('SELECT UserId FROM User WHERE lower(Email) = ?');
+            $stmtEmail->execute([strtolower($email)]);
+            if ($stmtEmail->fetch() !== false) {
+                echo json_encode(['error' => 'This email is already registered to another account.']);
+                exit;
+            }
         }
 
         try {
